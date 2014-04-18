@@ -12,3 +12,7 @@ To compile Graphene library OS, the following packages are required:
 * Gawk
 
 Graphene has implemented 131 core Linux system calls. Before running any applications, you must confirm if every system call used by the executables and libraries linked is supported, or at least not affecting the functionality of the application if the system call is returned with error code **ENOSYS**. Here is a list of all [[Implemented System Calls]].
+
+*** How to build and run Graphene library OS?
+
+*** How do I contribute the project? 
