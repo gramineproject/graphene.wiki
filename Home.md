@@ -4,11 +4,11 @@
 
 ### What is the prerequisite of running my applications in Graphene?
 
-Graphene is currently run on top of AMD64 Linux. We've tested in on 64-bit Ubuntu Linux 12.04. Other distributions of 64-bit Linux may also work, but the result is not quranteed.
+Graphene is currently run on top of AMD64 Linux. We've tested it on 64-bit Ubuntu Linux 12.04. Other distributions of 64-bit Linux may also work, but the result is not guaranteed.
 
 To compile Graphene library OS, the following packages are required:
 * Build-essential
 * Autoconf
 * Gawk
 
-Graphene has implemented 131 core Linux system calls. Before running any applications, you must confirm if every system call used by the executables and linked libraries is supported, or at least not affecting the functionality of the application if the system call is returned with error code **ENOSYS**. Here is a list of all [[Implemented System Calls]].
+Graphene has implemented 131 core Linux system calls. Before running any applications, you must confirm if every system call used by the executables and libraries linked is supported, or at least not affecting the functionality of the application if the system call is returned with error code **ENOSYS**. Here is a list of all [[Implemented System Calls]].
