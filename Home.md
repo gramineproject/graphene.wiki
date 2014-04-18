@@ -15,4 +15,4 @@ Graphene has implemented 131 core Linux system calls. Before running any applica
 
 ### How to build and run Graphene library OS?
 
-### How do I contribute the project? 
+### How do I contribute to the project? 
