@@ -9,7 +9,7 @@ The following is a list of system calls that are currently implemented. We will 
 * Process/thread termination (exit/exit_group)
 * Waiting for process/thread (wait4/waitid)
 * Signaling (kill/tkill/tgkill)
-* System V IPC semaphore (semget/semop/semtimedop)
+* System V IPC semaphore (semget/semop/semtimedop/semctl)
 * System V IPC message queue (msgget/msgsnd/msgrcv)
 
 ##### System calls that requires no multi-process coordination
@@ -31,6 +31,7 @@ The following is a list of system calls that are currently implemented. We will 
 * Sending/receiving network packets (sendto/recvfrom/sendmsg/recvmsg)
 * Tear down socket (shutdown)
 * Getting socket address (getsockname/getpeername)
+* Socket options (getsockopt/setsockopt)
 * System information (uname)
 * Process credentials (getpid/gettid/getpgid/getpgrp)
 * User credentials (getuid/setuid/getgid/setgid)
@@ -48,7 +49,7 @@ The following is a list of system calls that are currently implemented. We will 
 * Asynchronous file descriptor polling (epoll_create/epoll_create1/epoll_wait/epoll_ctl/epoll_pwait)
 * Changing thread metadata (chroot/umask)
 * Futex and related system calls (futex/set_tid_address/set_robust_list/get_robust_list)
-
+* Thread-state (arch_prctl)
 
 
 #### System calls that are partially implemented
@@ -66,11 +67,22 @@ The following is a list of system calls that are currently implemented. We will 
 
    The namespace options for the clone system calls (CLONE_FS, CLONE_NEWIPC, CLONE_NEWNET, etc) are currently not supported.
 
-* semctl
 * msgctl
+
+   Only IPC_RMID is supported
+
 * setpgid/setsid
-* arch_prctl
-* bind (no binding on path)
-* fcntl
+
+   These two system calls will set the process credential, but do not coordinate any cross-process state.
+
+* bind
+
+   Binding on path (UNIX socket) is only supported locally in the process.
+
 * readlink
+
+   Symbolic links are not supported. Readlink will simply resolve absolute paths.
+
 * getrlimit
+
+   getrlimit() returns the static values of RLIMIT_NOFILE, RLIMIT_RSS, RLIMIT_AS, RLIMIT_STACK.
