@@ -14,10 +14,10 @@ The following is a list of system calls that are currently implemented. We will 
 
 ##### System calls that requires no multi-process coordination
 
-* File open/close (open/openat/close)
+* File open/close (open/openat/creat/close)
 * File descriptor access (read/write/readv/writev/pread64/pwrite64)
 * File/file descriptor attributes (stat/fstat/lstat)
-* File permission (access)
+* File permission (access/faccessat)
 * File descriptor polling (poll/ppoll)
 * File descriptor selecting (select/pselect)
 * Create/change/remove memory mapping (mmap/mprotect/munmap)
@@ -27,80 +27,29 @@ The following is a list of system calls that are currently implemented. We will 
 * Scheduler yielding (sched_yield)
 * Pausing/sleeping (pause/nanosleep)
 * Timer/alarm (alarm/setitimer/getitimer)
-* Creation/connection of TCP/UDP socket (socket/connect/accept/listen)
+* Creation/connection of TCP/UDP socket (socket/connect/accept/accept4/listen)
 * Sending/receiving network packets (sendto/recvfrom/sendmsg/recvmsg)
 * Tear down socket (shutdown)
 * Getting socket address (getsockname/getpeername)
 * System information (uname)
+* Process credentials (getpid/gettid/getpgid/getpgrp)
+* User credentials (getuid/setuid/getgid/setgid)
+* Effective user credentials (geteuid/seteuid/getegid/setegid)
+* Program break (brk)
+* File flushing (fsync)
+* File offset (lseek)
+* File truncating (truncate/ftruncate)
+* File copy (sendfile)
+* Current directory (getcwd/chdir/fchdir)
+* Listing directory (getdents/getdents64)
+* Creating/deleting directory (mkdir/rmdir/mkdirat)
+* Changing file metadata (rename/renameat/unlink/unlinkat/chmod/fchmod/fchmodat)
+* Query system time (gettimeofday/time/clock_gettime)
+* Asynchronous file descriptor polling (epoll_create/epoll_create1/epoll_wait/epoll_ctl/epoll_pwait)
+* Changing thread metadata (chroot/umask)
+* Futex and related system calls (futex/set_tid_address/set_robust_list/get_robust_list)
 
-lseek (No sharing fds)
-brk
 
-getpid
-sendfile
-bind (no binding on path)
-fcntl
-fsync
-fdatasync
-truncate
-ftruncate
-getdents
-getcwd
-chdir
-fchdir
-rename
-mkdir
-rmdir
-creat
-unlink
-readlink
-chmod
-fchmod
-gettimeofday
-getrlimit
-getpid
-setuid
-setgid
-getuid
-getgid
-seteuid
-setegid
-geteuid
-getegid
-setpgid
-getppid
-getpgrp
-setsid
-getpgid
-getsid
-arch_prctl
-setrlimit
-chroot
-gettid
-time
-futex
-epoll_create
-getdents64
-set_tid_address
-clock_gettime
-exit_group
-epoll_create1
-epoll_wait
-epoll_ctl
-epoll_pwait
-openat
-mkdirat
-unlinkat
-renameat
-fchmodat
-faccessat
-pselect6
-ppoll
-set_robust_list
-get_robust_list
-accept4
-pipe2
-umask
 
 #### System calls that are partially implemented
 
@@ -119,3 +68,9 @@ umask
 
 * semctl
 * msgctl
+* setpgid/setsid
+* arch_prctl
+* bind (no binding on path)
+* fcntl
+* readlink
+* getrlimit
