@@ -2,6 +2,106 @@ The following is a list of system calls that are currently implemented. We will 
 
 #### System calls that are fully implemented
 
+##### System calls that require multi-process coordination
+
+* Process creation (fork/vfork)
+* execve
+* Process/thread termination (exit/exit_group)
+* Waiting for process/thread (wait4/waitid)
+* Signaling (kill/tkill/tgkill)
+* System V IPC semaphore (semget/semop/semtimedop)
+* System V IPC message queue (msgget/msgsnd/msgrcv)
+
+##### System calls that requires no multi-process coordination
+
+* File open/close (open/openat/close)
+* File descriptor access (read/write/readv/writev/pread64/pwrite64)
+* File/file descriptor attributes (stat/fstat/lstat)
+* File permission (access)
+* File descriptor polling (poll/ppoll)
+* File descriptor selecting (select/pselect)
+* Create/change/remove memory mapping (mmap/mprotect/munmap)
+* Signal handling (rt_sigaction/rt_sigprocmask/rt_sigreturn)
+* Duplicating file descriptors (dup/dup2/dup3)
+* Pipe/socket pair creation (pipe/pipe2/socketpair)
+* Scheduler yielding (sched_yield)
+* Pausing/sleeping (pause/nanosleep)
+* Timer/alarm (alarm/setitimer/getitimer)
+* Creation/connection of TCP/UDP socket (socket/connect/accept/listen)
+* Sending/receiving network packets (sendto/recvfrom/sendmsg/recvmsg)
+* Tear down socket (shutdown)
+* Getting socket address (getsockname/getpeername)
+* System information (uname)
+
+lseek (No sharing fds)
+brk
+
+getpid
+sendfile
+bind (no binding on path)
+fcntl
+fsync
+fdatasync
+truncate
+ftruncate
+getdents
+getcwd
+chdir
+fchdir
+rename
+mkdir
+rmdir
+creat
+unlink
+readlink
+chmod
+fchmod
+gettimeofday
+getrlimit
+getpid
+setuid
+setgid
+getuid
+getgid
+seteuid
+setegid
+geteuid
+getegid
+setpgid
+getppid
+getpgrp
+setsid
+getpgid
+getsid
+arch_prctl
+setrlimit
+chroot
+gettid
+time
+futex
+epoll_create
+getdents64
+set_tid_address
+clock_gettime
+exit_group
+epoll_create1
+epoll_wait
+epoll_ctl
+epoll_pwait
+openat
+mkdirat
+unlinkat
+renameat
+fchmodat
+faccessat
+pselect6
+ppoll
+set_robust_list
+get_robust_list
+accept4
+pipe2
+umask
+
 #### System calls that are partially implemented
 
 * ioctl
@@ -16,3 +116,6 @@ The following is a list of system calls that are currently implemented. We will 
    The Linux clone system call is ubiquitously used for creation of processes and threads. However, in Graphene, we only use the clone system call for thread creation. Process creation are implemented as the fork system call. In practice, it is quite rare for applications to use methods that are not forking to create processes.
 
    The namespace options for the clone system calls (CLONE_FS, CLONE_NEWIPC, CLONE_NEWNET, etc) are currently not supported.
+
+* semctl
+* msgctl
