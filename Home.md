@@ -1,6 +1,6 @@
 ### What is Graphene library OS?
 
-**Graphene library OS** provides guest OSes with legacy support for Linux multi-process applications. Comparable to virtual machines, Graphene runs applications in an isolated environment, with virtualization benefits such as guest customization, platform independence and migration. The work is published in the proceeding of [Eurosys 2014](http://www.oscar.cs.stonybrook.edu/papers/files/tsai14graphene.pdf).
+**Graphene library OS** is a project to provide guest OSes with support for Linux multi-process applications. Comparable to virtual machines, Graphene runs applications in an isolated environment, with virtualization benefits such as guest customization, platform independence and migration. The work is published in the proceeding of [Eurosys 2014](http://www.oscar.cs.stonybrook.edu/papers/files/tsai14graphene.pdf).
 
 ### What is the prerequisite of running my applications in Graphene?
 
