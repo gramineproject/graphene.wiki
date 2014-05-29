@@ -17,10 +17,57 @@ Graphene has implemented about one third of Linux system calls. Before running a
 
 #### Obtaining source code
 
+Graphene can be obtained on _github_. Use the following command to check out the code:
+
+`git clone https://github.com/oscarlab/graphene.git`
+
 #### Building Graphene
+
+To build the system, simply run the following commands in the root of thesource tree:
+
+    make
+    make install
+    (Add Graphene kernel as a boot option by commands like "update-grub")
+    (reboot and choose the Graphene kernel)
+
+Please note that the building process may pause before building the Linux kernel, because it requires you to provide a sensible configuration file (`.config`). The Graphene kernel requires the following options to be enabled in the configuration:
+
+  - `CONFIG_GRAPHENE=y`
+  - `CONFIG_GRAPHENE_BULK_IPC=y`
+  - `CONFIG_GRAPHENE_ISOLATE=y`
+
+Each part of Graphene can be built separately in the subdirectories.
+
+To build Graphene library OS with debug symbol, run "`make debug`" instead of "`make`".
 
 #### Start an application in the Graphene Library OS
 
-### How do I contribute to the project? 
+Graphene library OS uses PAL (libpal.so) as a loader to bootstrap an application in the library OS. To start Graphene, PAL (libpal.so) will have to be run as an executable, with the name of the program, and a "manifest file" given from the command line. Graphene provides three options for specifying the programs and manifest files:
 
+    option 1: (automatic manifest)
+    [PATH_TO_PAL]/libpal.so [PROGRAM] [ARGUMENTS]...
+    (Manifest file: "[PROGRAM].manifest" or "manifest")
+
+    option 2: (given manifest)
+    [PATH_TO_PAL]/libpal.so [MANIFEST] [ARGUMENTS]...
+
+    option 3: (manifest as a script)
+    [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
+    (Manifest must have "#![PATH_TO_PAL]/libpal.so" as the first line)
+
+Although manifest files are optional for Graphene, running an application usually requires some minimal configuration in its manifest file. A sensible manifest file will include paths to the library OS and GNU library C, environment variables such as `LD_LIBRARY_PATH`, file systems to be mounted, and isolation rules to be enforced in the reference monitor.
+
+Here is an example of manifest files:
+
+    loader.preload = file:LibOS/shim/src/libsysdb.so
+    loader.env.LDL_LIBRAY_PATH = /lib
+    fs.mount.root.type = chroot
+    fs.mount.root.uri = file:/
+    fs.mount.other.glibc.type = chroot
+    fs.mount.other.glibc.path = /lib
+    fs.mount.other.glibc.uri = file:LibOS/build
+
+More examples can be found in the test directories (`LibOS/shim/test`). We have also tested several commercial applications such as GCC, Bash and Apache, and the manifest files that bootstrap them in Graphene are provided in the individual directories.
+
+### How do I contribute to the project? 
 
