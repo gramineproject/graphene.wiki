@@ -36,9 +36,11 @@ Please note that the building process may pause before building the Linux kernel
   - `CONFIG_GRAPHENE_BULK_IPC=y`
   - `CONFIG_GRAPHENE_ISOLATE=y`
 
+For more detail please read this page: [[How to build Graphene Kernel|Building Kernel]].
+
 Each part of Graphene can be built separately in the subdirectories.
 
-To build Graphene library OS with debug symbol, run "`make debug`" instead of "`make`".
+To build Graphene library OS with debug symbol, run "`make debug`" instead of "`make`". For more information about debugging Graphene library OS, please read this page: [[How to debug Graphene|Debugging Graphene]]
 
 #### Start an application in the Graphene Library OS
 
@@ -69,5 +71,17 @@ Here is an example of manifest files:
 
 More examples can be found in the test directories (`LibOS/shim/test`). We have also tested several commercial applications such as GCC, Bash and Apache, and the manifest files that bootstrap them in Graphene are provided in the individual directories.
 
+For the full documentation of the Graphene manifest syntax, please see this page: [[Graphene Manifest Syntax]].
+
 ### How do I contribute to the project? 
+
+
+### How to contact the maintainers?
+
+For any questions or bug reports, please contact us:
+
+* _Chia-Che Tsai_ <chitsai@cs.stonybrook.edu>
+* _Donald Porter_ <porter@cs.stonybrook.edu>
+
+or post an issue on our github repository: https://github.com/oscarlab/graphene/issues
 
