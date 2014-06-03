@@ -93,6 +93,12 @@ For the full documentation of the Graphene manifest syntax, please see this page
 
 ### How do I contribute to the project? 
 
+Some documentations that might be helpful:
+
+* [[Graphene Architecture]]
+* [[Graphene Host ABI]]
+* [[Porting Graphene to Other Hosts]]
+* [[Source Code Structure]]
 
 ### How to contact the maintainers?
 
