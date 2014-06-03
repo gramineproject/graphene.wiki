@@ -12,7 +12,7 @@ The following is a list of system calls that are currently implemented. We will 
 * System V IPC semaphore (semget/semop/semtimedop/semctl)
 * System V IPC message queue (msgget/msgsnd/msgrcv)
 
-##### System calls that requires no multi-process coordination
+##### System calls that require no multi-process coordination
 
 * File open/close (open/openat/creat/close)
 * File descriptor access (read/write/readv/writev/pread64/pwrite64)
@@ -86,3 +86,6 @@ The following is a list of system calls that are currently implemented. We will 
 * getrlimit
 
    getrlimit() returns the static values of RLIMIT_NOFILE, RLIMIT_RSS, RLIMIT_AS, RLIMIT_STACK.
+
+#### System calls that are added in Graphene as _Hypercalls_
+
