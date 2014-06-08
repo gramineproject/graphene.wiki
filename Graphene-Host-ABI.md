@@ -110,10 +110,14 @@ _prot_ can be a combination of the following flags:
 
 #### DkVirtualMemoryFree
 
+This API deallocates a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment.
+
     void
     DkVirtualMemoryFree (PAL_BUF addr, PAL_NUM size);
 
 #### DkVirtualMemoryProtect
+
+This API modified the hardware protection of a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc]].
 
     PAL_BOL
     DkVirtualMemoryProtect (PAL_BUF addr, PAL_NUM size, PAL_FLG prot);
