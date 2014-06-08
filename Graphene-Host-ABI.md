@@ -354,79 +354,81 @@ _flags_ can be combination of the following flags:
     void
     DkExceptionReturn (PAL_PTR event);
 
+### Synchronization
 
-/* parameter: keeping int threadHandle for now (to be in sync with the paper).
- * We may want to replace it with a PAL_HANDLE. Ideally, either use PAL_HANDLE
- * or threadHandle.
- */
+#### DkSemaphoreCreate
 
-PAL_HANDLE
-DkSemaphoreCreate (PAL_NUM initialCount, PAL_NUM maxCount);
+    PAL_HANDLE
+    DkSemaphoreCreate (PAL_NUM initialCount, PAL_NUM maxCount);
 
-/* DkSemaphoreDestroy deprecated, replaced by DkObjectClose */
+#### DkSemaphoreRelease
 
-/* TSAI: I preserve this API because DkObjectsWaitAny can't acquire multiple
- * counts of a semaphore. Acquiring multiple counts is required for
- * implementing a read-write-lock. To make this API complementary to
- * DkObjectsWaitAny, I added a 'timeout' to its arguments */
+    void
+    DkSemaphoreRelease (PAL_HANDLE semaphoreHandle, PAL_NUM count);
 
-/* DkSemaphoreAcquire deprecated */
+##### DkNotificationEventCreate/DkSynchronizationEventCreate
 
-void
-DkSemaphoreRelease (PAL_HANDLE semaphoreHandle, PAL_NUM count);
+    PAL_HANDLE
+    DkNotificationEventCreate (PAL_BOL initialState);
+    PAL_HANDLE
+    DkSynchronizationEventCreate (PAL_BOL initialState);
 
-/* DkSemaphoreGetCurrentCount deprecated */
+#### DkEventSet
 
-PAL_HANDLE
-DkNotificationEventCreate (PAL_BOL initialState);
+    void
+    DkEventSet (PAL_HANDLE eventHandle);
 
-PAL_HANDLE
-DkSynchronizationEventCreate (PAL_BOL initialState);
+#### DkEventClear
 
-/* DkEventDestroy deprecated, replaced by DkObjectClose */
+    void
+    DkEventClear (PAL_HANDLE eventHandle);
 
-void
-DkEventSet (PAL_HANDLE eventHandle);
+### Objects
 
-/* DkEventWait deprecated, replaced by DkObjectsWaitAny */
+#### DkObjectsWaitAny
 
-void
-DkEventClear (PAL_HANDLE eventHandle);
+    #define NO_TIMEOUT      ((PAL_NUM) -1)
+    PAL_HANDLE
+    DkObjectsWaitAny (PAL_NUM count, PAL_HANDLE * handleArray, PAL_NUM timeout);
 
-#define NO_TIMEOUT      ((PAL_NUM) -1)
+#### DkObjectClose
 
-/* assuming timeout to be in microseconds */
-PAL_HANDLE
-DkObjectsWaitAny (PAL_NUM count, PAL_HANDLE * handleArray, PAL_NUM timeout);
+    void
+    DkObjectClose (PAL_HANDLE objectHandle);
 
-/* the ABI includes seven assorted calls to get wall clock
- * time, generate cryptographically-strong random bits, flush por-
- * tions of instruction caches, increment and decrement the reference
- * counts on objects shared between threads, and to coordinate
- * threads with the security monitor during process serialization
- */
+### Miscellaneous
 
-/* assuming the time to be in microseconds */
-PAL_NUM
-DkSystemTimeQuery (void);
+#### DkSystemTimeQuery
 
-PAL_NUM
-DkRandomBitsRead (PAL_BUF buffer, PAL_NUM size);
+    PAL_NUM
+    DkSystemTimeQuery (void);
 
-void
-DkObjectClose (PAL_HANDLE objectHandle);
+#### DkRandomBitsRead
 
-PAL_BOL
-DkInstructionCacheFlush (PAL_PTR addr, PAL_NUM size);
+    PAL_NUM
+    DkRandomBitsRead (PAL_BUF buffer, PAL_NUM size);
 
-PAL_HANDLE
-DkCreatePhysicalMemoryChannel (PAL_NUM * key);
+#### DkInstructionCacheFlush
 
-PAL_NUM
-DkPhysicalMemoryCommit (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
-                        PAL_NUM * sizes, PAL_FLG flags);
+    PAL_BOL
+    DkInstructionCacheFlush (PAL_PTR addr, PAL_NUM size);
 
-PAL_NUM
-DkPhysicalMemoryMap (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
-                     PAL_NUM * sizes, PAL_FLG * prots);
+### Memory Bulk Copy
+
+#### DkCreatePhysicalMemoryChannel
+
+    PAL_HANDLE
+    DkCreatePhysicalMemoryChannel (PAL_NUM * key);
+
+#### DkPhysicalMemoryCommit
+
+    PAL_NUM
+    DkPhysicalMemoryCommit (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
+                            PAL_NUM * sizes, PAL_FLG flags);
+
+#### DkPhysicalMemoryMap
+
+    PAL_NUM
+    DkPhysicalMemoryMap (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
+                         PAL_NUM * sizes, PAL_FLG * prots);
 
