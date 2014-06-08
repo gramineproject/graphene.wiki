@@ -91,6 +91,8 @@ More examples can be found in the test directories (`LibOS/shim/test`). We have 
 
 For the full documentation of the Graphene manifest syntax, please see this page: [[Graphene Manifest Syntax]].
 
+More details of running tested/benchmarked applications in Graphene, please see this page: [[Run Applications in Graphene]].
+
 ### How do I contribute to the project? 
 
 Some documentations that might be helpful:
