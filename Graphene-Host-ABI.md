@@ -81,5 +81,352 @@ The members of Graphene control block are defined as follows:
 
 ## PAL APIs
 
+The PAL APIs contain _44_ functions that can be called from the library OSes.
 
+### Memory allocation
+
+#### DkVirtualMemoryAlloc
+
+    PAL_BUF
+    DkVirtualMemoryAlloc (PAL_BUF addr, PAL_NUM size, PAL_FLG alloc_type,
+                          PAL_FLG prot);
+
+This API allocates virtual memory for the library OSes. _addr_ can be either _NULL_ or any valid addresses that are aligned by the allocation alignment. When _addr_ is non-NULL, the API will try to allocate the memory at the given address, potentially rewrite any memory previously allocated at the same address. Overwriting any part of PAL and host kernel is forbidden. _size_ must be a positive number, aligned by the allocation alignment. 
+
+_alloc_type_ can be a combination of any of the following flags:
+
+    /* Memory Allocation Flags */
+    #define PAL_ALLOC_32BIT       0x0001   /* Only give out 32-bit addresses */
+    #define PAL_ALLOC_RESERVE     0x0002   /* Only reserve the memory */
+
+_prot_ can be a combination of the following flags:
+
+    /* Memory Protection Flags */
+    #define PAL_PROT_NONE       0x0     /* 0x0 Page can not be accessed. */
+    #define PAL_PROT_READ       0x1     /* 0x1 Page can be read. */
+    #define PAL_PROT_WRITE      0x2     /* 0x2 Page can be written. */
+    #define PAL_PROT_EXEC       0x4     /* 0x4 Page can be executed. */
+    #define PAL_PROT_WRITECOPY  0x8     /* 0x8 Copy on write */
+
+#### DkVirtualMemoryFree
+
+    void
+    DkVirtualMemoryFree (PAL_BUF addr, PAL_NUM size);
+
+#### DkVirtualMemoryProtect
+
+    PAL_BOL
+    DkVirtualMemoryProtect (PAL_BUF addr, PAL_NUM size, PAL_FLG prot);
+
+### Process Creation
+
+#### DkProcessCreate
+
+    PAL_HANDLE
+    DkProcessCreate (PAL_STR uri, PAL_FLG flags, PAL_STR * args);
+
+#### DkProcessExit
+
+    void
+    DkProcessExit (PAL_NUM exitCode);
+
+#### DkProcessSandboxCreate
+
+    #define PAL_SANDBOX_PIPE         0x1
+    PAL_BOL
+    DkProcessSandboxCreate (PAL_STR manifest, PAL_FLG flags);
+
+### Stream Creation/Connection/Open
+
+#### DkStreamOpen
+
+    PAL_HANDLE
+    DkStreamOpen (PAL_STR uri, PAL_FLG access, PAL_FLG share_flags,
+                  PAL_FLG create, PAL_FLG options);
+
+_access_ can be a combination of the following flags:
+
+    /* Stream Access Flags */
+    #define PAL_ACCESS_RDONLY   00
+    #define PAL_ACCESS_WRONLY   01
+    #define PAL_ACCESS_RDWR     02
+
+_share_flags_ can be a combination of the following flags:
+
+    /* Stream Sharing Flags */
+    #define PAL_SHARE_GLOBAL_X    01
+    #define PAL_SHARE_GLOBAL_W    02
+    #define PAL_SHARE_GLOBAL_R    04
+    #define PAL_SHARE_GROUP_X    010
+    #define PAL_SHARE_GROUP_W    020
+    #define PAL_SHARE_GROUP_R    040
+    #define PAL_SHARE_OWNER_X   0100
+    #define PAL_SHARE_OWNER_W   0200
+    #define PAL_SHARE_OWNER_R   0400
+
+_create_ can be a combination of the following flags:
+
+    /* Stream Create Flags */
+    #define PAL_CREAT_TRY        0100       /* 0100 Create file if file not
+                                               exist (O_CREAT) */
+    #define PAL_CREAT_ALWAYS     0200       /* 0300 Create file and fail if file
+                                               already exist (O_CREAT|O_EXCL) */
+
+_options_ can be a combination of the following flags:
+
+    /* Stream Option Flags */
+    #define PAL_OPTION_NONBLOCK     04000
+
+#### DkStreamWaitForClient
+
+    PAL_HANDLE
+    DkStreamWaitForClient (PAL_HANDLE handle);
+
+#### DkStreamRead
+
+    PAL_NUM
+    DkStreamRead (PAL_HANDLE handle, PAL_NUM offset, PAL_NUM count,
+                  PAL_BUF buffer, PAL_BUF source, PAL_NUM size);
+
+#### DkStreamWrite
+
+    PAL_NUM
+    DkStreamWrite (PAL_HANDLE handle, PAL_NUM offset, PAL_NUM count,
+                   PAL_PTR buffer, PAL_STR dest);
+
+#### DkStreamDelete
+
+    #define PAL_DELETE_RD       01
+    #define PAL_DELETE_WR       02
+    void
+    DkStreamDelete (PAL_HANDLE handle, PAL_FLG access);
+
+#### DkStreamMap
+
+    PAL_BUF
+    DkStreamMap (PAL_HANDLE handle, PAL_BUF address, PAL_FLG prot,
+                 PAL_NUM offset, PAL_NUM size);
+
+#### DkStreamUnmap
+
+    void
+    DkStreamUnmap (PAL_BUF addr, PAL_NUM size);
+
+#### DkStreamSetLength
+
+    PAL_NUM
+    DkStreamSetLength (PAL_HANDLE handle, PAL_NUM length);
+
+#### DkStreamFlush
+
+    PAL_BOL
+    DkStreamFlush (PAL_HANDLE handle);
+
+#### DkSendHandle
+
+    PAL_BOL
+    DkSendHandle (PAL_HANDLE handle, PAL_HANDLE cargo);
+
+#### DkReceiveHandle
+
+    PAL_HANDLE
+    DkReceiveHandle (PAL_HANDLE handle);
+
+#### DkStreamAttributeQuery
+
+    PAL_BOL
+    DkStreamAttributesQuery (PAL_STR uri, PAL_STREAM_ATTR * attr);
+
+The data type _PAL_STREAM_ATTR_ is defined as follows:
+
+    /* stream attribute structure */
+    typedef struct {
+        PAL_IDX type;
+        PAL_NUM file_id;
+        PAL_NUM size;
+        PAL_NUM access_time;
+        PAL_NUM change_time;
+        PAL_NUM create_time;
+        PAL_BOL disconnected;
+        PAL_BOL readable;
+        PAL_BOL writeable;
+        PAL_BOL runnable;
+        PAL_FLG share_flags;
+        PAL_BOL nonblocking;
+        PAL_BOL reuseaddr;
+        PAL_NUM linger;
+        PAL_NUM receivebuf;
+        PAL_NUM sendbuf;
+        PAL_NUM receivetimeout;
+        PAL_NUM sendtimeout;
+        PAL_BOL tcp_cork;
+        PAL_BOL tcp_keepalive;
+        PAL_BOL tcp_nodelay;
+    } PAL_STREAM_ATTR;
+
+#### DkStreamAttributesQuerybyHandle
+
+    PAL_BOL
+    DkStreamAttributesQuerybyHandle (PAL_HANDLE handle,
+                                     PAL_STREAM_ATTR * attr);
+
+#### DkStreamAttributesSetbyHandle
+
+    PAL_BOL
+    DkStreamAttributesSetbyHandle (PAL_HANDLE handle, PAL_STREAM_ATTR * attr);
+
+#### DkStreamGetName
+
+    PAL_NUM
+    DkStreamGetName (PAL_HANDLE handle, PAL_BUF buffer, PAL_NUM size);
+
+#### DkStreamChangeName
+
+    PAL_BOL
+    DkStreamChangeName (PAL_HANDLE handle, PAL_STR uri);
+
+### Thread Creation
+
+#### DkThreadCreate
+
+    PAL_HANDLE
+    DkThreadCreate (PAL_PTR addr, PAL_PTR param, PAL_FLG flags);
+
+#### DkThreadPrivate
+
+    PAL_BUF
+    DkThreadPrivate (PAL_BUF addr);
+
+#### DkThreadDelayExecution
+
+    PAL_NUM
+    DkThreadDelayExecution (PAL_NUM duration);
+
+#### DkThreadYieldExecution
+
+    void
+    DkThreadYieldExecution (void);
+
+#### DkThreadExit
+
+    void
+    DkThreadExit (void);
+
+#### DkThreadResume
+
+    PAL_BOL
+    DkThreadResume (PAL_HANDLE thread);
+
+### Exception Handling
+
+#### DkSetExceptionHandler
+
+    PAL_BOL
+    DkSetExceptionHandler (void (*handler) (PAL_PTR event, PAL_NUM arg,
+                                            PAL_CONTEXT * context),
+                           PAL_NUM event, PAL_FLG flags);
+
+_event_ can be one of the following values:
+
+    /* Exception Handling */
+    /* Div-by-zero */
+    #define PAL_EVENT_DIVZERO       1
+    /* segmentation fault, protection fault, bus fault */
+    #define PAL_EVENT_MEMFAULT      2
+    /* illegal instructions */
+    #define PAL_EVENT_ILLEGAL       3
+    /* terminated by external program */
+    #define PAL_EVENT_QUIT          4
+    /* suspended by external program */
+    #define PAL_EVENT_SUSPEND       5
+    /* continued by external program */
+    #define PAL_EVENT_RESUME        6
+    /* failure within PAL calls */
+    #define PAL_EVENT_FAILURE       7
+
+_flags_ can be combination of the following flags:
+
+    #define PAL_EVENT_PRIVATE      0x0001       /* upcall specific to thread */
+    #define PAL_EVENT_RESET        0x0002       /* reset the event upcall */
+
+#### DkExceptionReturn
+
+    void
+    DkExceptionReturn (PAL_PTR event);
+
+
+/* parameter: keeping int threadHandle for now (to be in sync with the paper).
+ * We may want to replace it with a PAL_HANDLE. Ideally, either use PAL_HANDLE
+ * or threadHandle.
+ */
+
+PAL_HANDLE
+DkSemaphoreCreate (PAL_NUM initialCount, PAL_NUM maxCount);
+
+/* DkSemaphoreDestroy deprecated, replaced by DkObjectClose */
+
+/* TSAI: I preserve this API because DkObjectsWaitAny can't acquire multiple
+ * counts of a semaphore. Acquiring multiple counts is required for
+ * implementing a read-write-lock. To make this API complementary to
+ * DkObjectsWaitAny, I added a 'timeout' to its arguments */
+
+/* DkSemaphoreAcquire deprecated */
+
+void
+DkSemaphoreRelease (PAL_HANDLE semaphoreHandle, PAL_NUM count);
+
+/* DkSemaphoreGetCurrentCount deprecated */
+
+PAL_HANDLE
+DkNotificationEventCreate (PAL_BOL initialState);
+
+PAL_HANDLE
+DkSynchronizationEventCreate (PAL_BOL initialState);
+
+/* DkEventDestroy deprecated, replaced by DkObjectClose */
+
+void
+DkEventSet (PAL_HANDLE eventHandle);
+
+/* DkEventWait deprecated, replaced by DkObjectsWaitAny */
+
+void
+DkEventClear (PAL_HANDLE eventHandle);
+
+#define NO_TIMEOUT      ((PAL_NUM) -1)
+
+/* assuming timeout to be in microseconds */
+PAL_HANDLE
+DkObjectsWaitAny (PAL_NUM count, PAL_HANDLE * handleArray, PAL_NUM timeout);
+
+/* the ABI includes seven assorted calls to get wall clock
+ * time, generate cryptographically-strong random bits, flush por-
+ * tions of instruction caches, increment and decrement the reference
+ * counts on objects shared between threads, and to coordinate
+ * threads with the security monitor during process serialization
+ */
+
+/* assuming the time to be in microseconds */
+PAL_NUM
+DkSystemTimeQuery (void);
+
+PAL_NUM
+DkRandomBitsRead (PAL_BUF buffer, PAL_NUM size);
+
+void
+DkObjectClose (PAL_HANDLE objectHandle);
+
+PAL_BOL
+DkInstructionCacheFlush (PAL_PTR addr, PAL_NUM size);
+
+PAL_HANDLE
+DkCreatePhysicalMemoryChannel (PAL_NUM * key);
+
+PAL_NUM
+DkPhysicalMemoryCommit (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
+                        PAL_NUM * sizes, PAL_FLG flags);
+
+PAL_NUM
+DkPhysicalMemoryMap (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
+                     PAL_NUM * sizes, PAL_FLG * prots);
 
