@@ -34,7 +34,19 @@ This syntax specifies the ELF dynamic symbol name in preloaded libraries to redi
 
 ### System-related (required by LibOS)
 
+#### Stack size
+    sys.stack.size=[# of bytes]
+
+#### Program break size
+    sys.brk.size=[# of bytes]
+
+#### Enable checkpointing at interruption
+    sys.ask_for_checkpoint=1
+
 ### FS-related (required by LibOS and reference monitor)
+
+#### Initial working directory
+    fs.start_dir=[PATH]
 
 #### Primary FS
     fs.mount.root.type=[chroot|...]
@@ -50,3 +62,9 @@ This syntax specifies the ELF dynamic symbol name in preloaded libraries to redi
     fs.mount.other.[identifier].uri=[URI]
 
 ### Network-related (required by LibOS and reference monitor)
+
+#### Allowed network connection
+    net.rules.[identifier]=[local address]:[local port[-local port]]:[remote address]:[remote port[-remote port]]
+
+#### Port rebasing on localhost
+    net.rebase_on_lo=[NUM]
