@@ -34,6 +34,19 @@ This syntax specifies the ELF dynamic symbol name in preloaded libraries to redi
 
 ### System-related (required by LibOS)
 
-=== FS-related (required by LibOS and reference monitor) ===
+### FS-related (required by LibOS and reference monitor)
 
-=== Network-related (required by LibOS and reference monitor) ===
+#### Primary FS
+    fs.mount.root.type=[chroot|...]
+    fs.mount.root.uri=[URI]
+
+#### Console device
+    fs.mount.tty.type=[chroot|...]
+    fs.mount.tty.uri=[URI]
+
+#### Other FSes
+    fs.mount.other.[identifier].path=[PATH]
+    fs.mount.other.[identifier].type=[chroot|...]
+    fs.mount.other.[identifier].uri=[URI]
+
+### Network-related (required by LibOS and reference monitor)
