@@ -110,17 +110,17 @@ _prot_ can be a combination of the following flags:
 
 #### DkVirtualMemoryFree
 
-This API deallocates a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment.
-
     void
     DkVirtualMemoryFree (PAL_BUF addr, PAL_NUM size);
 
-#### DkVirtualMemoryProtect
+This API deallocates a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment.
 
-This API modified the hardware protection of a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc]].
+#### DkVirtualMemoryProtect
 
     PAL_BOL
     DkVirtualMemoryProtect (PAL_BUF addr, PAL_NUM size, PAL_FLG prot);
+
+This API modified the hardware protection of a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc|Graphene Host ABI#DkVirtualMemoryAlloc]].
 
 ### Process Creation
 
@@ -129,16 +129,22 @@ This API modified the hardware protection of a previously allocated memory mappi
     PAL_HANDLE
     DkProcessCreate (PAL_STR uri, PAL_FLG flags, PAL_STR * args);
 
+This API creates a new process to run a separated executable. _uri_ is the URI of the manifest file or the executable to be loaded in the new process. _flags_ is currently unused. _args_ is an array of strings as the arguments to be passed to the new process.
+
 #### DkProcessExit
 
     void
     DkProcessExit (PAL_NUM exitCode);
+
+This API terminates all threads in the process immediately. _exitCode_ with be exit value returned to the host.
 
 #### DkProcessSandboxCreate
 
     #define PAL_SANDBOX_PIPE         0x1
     PAL_BOL
     DkProcessSandboxCreate (PAL_STR manifest, PAL_FLG flags);
+
+This API loads a new manifest file and inform the reference monitor to create a new sandbox. _manifest_ will be the URI of the manifest file to be loaded. If _PAL_SANDBOX_PIPE_ is given in _flags_, reference monitor will isolate the RPC streams from other processes.
 
 ### Stream Creation/Connection/Open
 
