@@ -154,6 +154,13 @@ This API loads a new manifest file and inform the reference monitor to create a 
     DkStreamOpen (PAL_STR uri, PAL_FLG access, PAL_FLG share_flags,
                   PAL_FLG create, PAL_FLG options);
 
+This APIs open/create stream resources specified by _uri_. If the resource is successfully opened/created, a PAL handle will be returned for further access such as reading or writing. _uri_ is the URI of the stream to be opened/created. The following is a list of URIs that are supported in PAL:
+
+* `file:...`, `dir:...`, `dev:...`:
+* `pipe.srv:<ID>`, `pipe:<ID>`, `pipe:`:
+* `tcp.srv:<ADDR>:<port>`, `tcp:<ADDR>:<PORT>`:
+* `udp.srv:<ADDR>:<PORT>`, `udp:<ADDR>:<PORT>`:
+
 _access_ can be a combination of the following flags:
 
     /* Stream Access Flags */
