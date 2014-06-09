@@ -97,14 +97,9 @@ More details of running tested/benchmarked applications in Graphene, please see 
 
 Some documentations that might be helpful:
 
-* [[Graphene Architecture]]
 * [[Graphene Host ABI]]
 * [[Porting Graphene to Other Hosts]]
 * [[Source Code Structure]]
-* [[Implementing System Calls]]
-* [[Hypercalls in Graphene]]
-* [[File Systems]]
-* [[Namespace Coordination]]
 * [[Debugging Graphene]] and [[Profiling Graphene]]
 
 ### How to contact the maintainers?
