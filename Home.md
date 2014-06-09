@@ -100,7 +100,6 @@ Some documentations that might be helpful:
 * [[Graphene Host ABI]]
 * [[Porting Graphene to Other Hosts]]
 * [[Source Code Structure]]
-* [[Debugging Graphene]] and [[Profiling Graphene]]
 
 ### How to contact the maintainers?
 
