@@ -384,9 +384,10 @@ This API resumes a thread and force the thread to jump into a handler.
 #### DkSetExceptionHandler
 
     PAL_BOL
-    DkSetExceptionHandler (void (*handler) (PAL_PTR event, PAL_NUM arg,
-                                            PAL_CONTEXT * context),
+    DkSetExceptionHandler (void (*handler) (PAL_PTR event, PAL_NUM arg, PAL_CONTEXT * context),
                            PAL_NUM event, PAL_FLG flags);
+
+This API set the handler for the specific exception event.
 
 _event_ can be one of the following values:
 
@@ -415,6 +416,8 @@ _flags_ can be combination of the following flags:
 
     void
     DkExceptionReturn (PAL_PTR event);
+
+This API exits a exception handler and restores the context.
 
 ### Synchronization
 
@@ -465,15 +468,21 @@ _flags_ can be combination of the following flags:
     PAL_NUM
     DkSystemTimeQuery (void);
 
+This API returns the timestamp of current time (in microseconds).
+
 #### DkRandomBitsRead
 
     PAL_NUM
     DkRandomBitsRead (PAL_BUF buffer, PAL_NUM size);
 
+This API fills the buffer with cryptographically random values.
+
 #### DkInstructionCacheFlush
 
     PAL_BOL
     DkInstructionCacheFlush (PAL_PTR addr, PAL_NUM size);
+
+This API flushes the instruction cache at the given _addr_ and _size_.
 
 ### Memory Bulk Copy
 
