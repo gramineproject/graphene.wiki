@@ -1,6 +1,6 @@
 Graphene requires modifications to the Linux kernel for faster memory copy across processes and security isolation. To enable the security isolation, it requires the whole Linux kernel to be recompiled and installed into the host. The fast memory bulk copy feature can be built into a standalone Linux kernel module, or built as a part of a Graphene kernel.
 
-== Building Graphene Kernel ==
+## Building Graphene Kernel
 
 To build a Graphene kernel, simply use the following commands under the Graphene source tree:
     cd PAL
@@ -32,7 +32,7 @@ After `make install`, you may want to update the GRUB boot menu with a new entry
 
 If you are building the kernel in a Ubuntu host, we suggest you to use `make-kpkg` to build the kernel into a _.deb_ package and install it. By doing so, you can conveniently install and remove the kernel by `apt-get` and `dpkg`. 
 
-== Building Graphene Fast Memory Bulk Copy Module ==
+## Building Graphene Fast Memory Bulk Copy Module
 
 If you don't want to run Graphene with reference monitor, you may build the fast memory bulk copy into a standalone Linux kernel module and install it into the current kernel. To build and install the module, run the following commands under the Graphene source tree:
 
