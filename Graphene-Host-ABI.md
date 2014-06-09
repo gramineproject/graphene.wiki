@@ -156,10 +156,11 @@ This API loads a new manifest file and inform the reference monitor to create a 
 
 This APIs open/create stream resources specified by _uri_. If the resource is successfully opened/created, a PAL handle will be returned for further access such as reading or writing. _uri_ is the URI of the stream to be opened/created. The following is a list of URIs that are supported in PAL:
 
-* `file:...`, `dir:...`, `dev:...`:
-* `pipe.srv:<ID>`, `pipe:<ID>`, `pipe:`:
-* `tcp.srv:<ADDR>:<port>`, `tcp:<ADDR>:<PORT>`:
-* `udp.srv:<ADDR>:<PORT>`, `udp:<ADDR>:<PORT>`:
+* `file:...`, `dir:...`: Files or directories on the host file systems. If _PAL_CREAT_TRY_ is given in _create_, the file or directory will be created. 
+* `dev:...`: Opening devices as streams. For example, `dev:tty` represents the standard input/output.
+* `pipe.srv:<ID>`, `pipe:<ID>`, `pipe:`: Open a byte stream that can be used as RPC (remote procedure call) between processes. Pipes are located by numeric IDs. The server side of pipes can accept any number of connection. If `pipe:` is given as the URI, it will open a anonymous bidirectional pipe. 
+* `tcp.srv:<ADDR>:<port>`, `tcp:<ADDR>:<PORT>`: Opening a TCP socket to listen or connecting to remote TCP socket.
+* `udp.srv:<ADDR>:<PORT>`, `udp:<ADDR>:<PORT>`: Opening a UDP socket to listen or connecting to remote UDP socket.
 
 _access_ can be a combination of the following flags:
 
@@ -199,17 +200,25 @@ _options_ can be a combination of the following flags:
     PAL_HANDLE
     DkStreamWaitForClient (PAL_HANDLE handle);
 
+This API is only available for handles that are opened with `pipe.srv:...`, `tcp.srv:...` and `udp.srv:...`. It will block until a new connection is accepted and return the PAL handle for the connection.
+
 #### DkStreamRead
 
     PAL_NUM
     DkStreamRead (PAL_HANDLE handle, PAL_NUM offset, PAL_NUM count,
                   PAL_BUF buffer, PAL_BUF source, PAL_NUM size);
 
+This API receives or reads data from an opened stream. If the handles are files, _offset_ must be specified at each call of DkStreamRead. _source_ and _size_ can be used to return the remote socket addresses if the handles are UDP sockets.  
+
+If the handles are directories, calling DkStreamRead will fill the buffer with the names (NULL-ended) of the files or subdirectories inside.
+
 #### DkStreamWrite
 
     PAL_NUM
     DkStreamWrite (PAL_HANDLE handle, PAL_NUM offset, PAL_NUM count,
                    PAL_PTR buffer, PAL_STR dest);
+
+This API sends or writes data to an opened stream. If the handles are files, _offset_ must be specified at each call of DkStreamWrite. _dest_ can be used to specify the remote socket addresses if the handles are UDP sockets.
 
 #### DkStreamDelete
 
@@ -218,41 +227,57 @@ _options_ can be a combination of the following flags:
     void
     DkStreamDelete (PAL_HANDLE handle, PAL_FLG access);
 
+This API deletes files or directories on the host, or shut down connection of TCP or UDP sockets. _access_ specifies the method of shutting down the connection. _access_ can be either read-side only, write-side only, or both if 0 is given in _access_.
+
 #### DkStreamMap
 
     PAL_BUF
     DkStreamMap (PAL_HANDLE handle, PAL_BUF address, PAL_FLG prot,
                  PAL_NUM offset, PAL_NUM size);
 
+This API maps files to virtual memory of the current process. _address_ can be NULL or a valid address that are aligned by the allocation alignment. _offset_ and _size_ have to be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc|Graphene Host ABI#DkVirtualMemoryAlloc]].
+
 #### DkStreamUnmap
 
     void
     DkStreamUnmap (PAL_BUF addr, PAL_NUM size);
+
+This API unmaps virtual memory that are backed with file streams. _addr_ and _size_ must be aligned by the allocation alignment.
 
 #### DkStreamSetLength
 
     PAL_NUM
     DkStreamSetLength (PAL_HANDLE handle, PAL_NUM length);
 
+This API truncates or extends a file stream to the length given.
+
 #### DkStreamFlush
 
     PAL_BOL
     DkStreamFlush (PAL_HANDLE handle);
+
+This API flushes the buffer of a file stream.
 
 #### DkSendHandle
 
     PAL_BOL
     DkSendHandle (PAL_HANDLE handle, PAL_HANDLE cargo);
 
+This API can be used to send a PAL handle upon other handle. Currently, the handle that are used to send handle must be a process handle, thus handles can only be sent between parent and child processes. 
+
 #### DkReceiveHandle
 
     PAL_HANDLE
     DkReceiveHandle (PAL_HANDLE handle);
 
+This API receives a handle upon other handle.
+
 #### DkStreamAttributeQuery
 
     PAL_BOL
     DkStreamAttributesQuery (PAL_STR uri, PAL_STREAM_ATTR * attr);
+
+This API queries the attributes of a named stream. This API only applies for URI such as `file:...`, `dir:...` or `dev:...`.
 
 The data type _PAL_STREAM_ATTR_ is defined as follows:
 
@@ -287,20 +312,28 @@ The data type _PAL_STREAM_ATTR_ is defined as follows:
     DkStreamAttributesQuerybyHandle (PAL_HANDLE handle,
                                      PAL_STREAM_ATTR * attr);
 
+This API queries the attributes of an opened stream. This API applies for any stream handles.
+
 #### DkStreamAttributesSetbyHandle
 
     PAL_BOL
     DkStreamAttributesSetbyHandle (PAL_HANDLE handle, PAL_STREAM_ATTR * attr);
+
+This API sets the attributes of an opened stream.
 
 #### DkStreamGetName
 
     PAL_NUM
     DkStreamGetName (PAL_HANDLE handle, PAL_BUF buffer, PAL_NUM size);
 
+This API queries the name of an opened stream.
+
 #### DkStreamChangeName
 
     PAL_BOL
     DkStreamChangeName (PAL_HANDLE handle, PAL_STR uri);
+
+This API changes the name of an opened stream.
 
 ### Thread Creation
 
@@ -309,30 +342,42 @@ The data type _PAL_STREAM_ATTR_ is defined as follows:
     PAL_HANDLE
     DkThreadCreate (PAL_PTR addr, PAL_PTR param, PAL_FLG flags);
 
+This API creates a thread in the current process. _addr_ will be the address where the new thread starts. _param_ is the parameter that is passed into the new thread as the only argument. _flags_ is currently unused.
+
 #### DkThreadPrivate
 
     PAL_BUF
     DkThreadPrivate (PAL_BUF addr);
+
+This API retrieves or sets the thread-local storage address of the current thread.
 
 #### DkThreadDelayExecution
 
     PAL_NUM
     DkThreadDelayExecution (PAL_NUM duration);
 
+This API will suspend the current thread for certain duration (in microseconds).
+
 #### DkThreadYieldExecution
 
     void
     DkThreadYieldExecution (void);
+
+This API will yield the current thread and request for rescheduling in the scheduler on the host. 
 
 #### DkThreadExit
 
     void
     DkThreadExit (void);
 
+This API terminates the current thread.
+
 #### DkThreadResume
 
     PAL_BOL
     DkThreadResume (PAL_HANDLE thread);
+
+This API resumes a thread and force the thread to jump into a handler. 
 
 ### Exception Handling
 
