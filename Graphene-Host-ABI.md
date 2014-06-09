@@ -426,10 +426,14 @@ This API exits a exception handler and restores the context.
     PAL_HANDLE
     DkSemaphoreCreate (PAL_NUM initialCount, PAL_NUM maxCount);
 
+This API creates a semaphore with the given _initialCount_ and _maxCount_.
+
 #### DkSemaphoreRelease
 
     void
     DkSemaphoreRelease (PAL_HANDLE semaphoreHandle, PAL_NUM count);
+
+This API wakes up _count_ waiter on the given semaphore.
 
 ##### DkNotificationEventCreate/DkSynchronizationEventCreate
 
@@ -438,15 +442,21 @@ This API exits a exception handler and restores the context.
     PAL_HANDLE
     DkSynchronizationEventCreate (PAL_BOL initialState);
 
+This API creates a event with the given _initialState_. The definition of notification events and synchronization events are the same as the WIN32 API. When a notification event is set to the Signaled state it remains in that state until it is explicitly cleared. When a synchronization event is set to the Signaled state, a single thread of execution that was waiting for the event is released, and the event is automatically reset to the Not-Signaled state.
+
 #### DkEventSet
 
     void
     DkEventSet (PAL_HANDLE eventHandle);
 
+This API sets (signals) a notification event or a synchronization event.
+
 #### DkEventClear
 
     void
     DkEventClear (PAL_HANDLE eventHandle);
+
+This API clears a notification event or a synchronization event.
 
 ### Objects
 
@@ -456,10 +466,14 @@ This API exits a exception handler and restores the context.
     PAL_HANDLE
     DkObjectsWaitAny (PAL_NUM count, PAL_HANDLE * handleArray, PAL_NUM timeout);
 
+This API polls an array of handle and return one handle with recent activity. _timeout_ is the maximum time that the API should wait (in microsecond), or _NO_TIMEOUT_ to indicate it to be blocked as long as possible.
+
 #### DkObjectClose
 
     void
     DkObjectClose (PAL_HANDLE objectHandle);
+
+This API closes (deallocates) a PAL handle.
 
 ### Miscellaneous
 
@@ -491,11 +505,15 @@ This API flushes the instruction cache at the given _addr_ and _size_.
     PAL_HANDLE
     DkCreatePhysicalMemoryChannel (PAL_NUM * key);
 
+This API creates a physical memory channel for the process to copy virtual memory as copy-on-write. Once a channel is created, any other processes can connect to the physical memory channel by using [[DkStreamOpen|Graphene Host ABI#DkStreamOpen]] with URI as `gipc:<key>`.
+
 #### DkPhysicalMemoryCommit
 
     PAL_NUM
     DkPhysicalMemoryCommit (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
                             PAL_NUM * sizes, PAL_FLG flags);
+
+This API commits (sends) an array of virtual memory area to the physical memory channel.
 
 #### DkPhysicalMemoryMap
 
@@ -503,3 +521,4 @@ This API flushes the instruction cache at the given _addr_ and _size_.
     DkPhysicalMemoryMap (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
                          PAL_NUM * sizes, PAL_FLG * prots);
 
+This API maps an array of virtual memory area from the physical memory channel.
