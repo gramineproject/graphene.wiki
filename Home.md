@@ -98,8 +98,6 @@ More details of running tested/benchmarked applications in Graphene, please see 
 Some documentations that might be helpful:
 
 * [[Graphene Host ABI]]
-* [[Porting Graphene to Other Hosts]]
-* [[Source Code Structure]]
 
 ### How to contact the maintainers?
 
