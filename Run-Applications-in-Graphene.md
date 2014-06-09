@@ -43,13 +43,16 @@ To run all the tests, including native runs and graphene runs, use the following
 
     make test
 
-This should be sufficient - there is not a very good reason to build your own gcc, unless you are in the mood for some real character building. The instructions below are not very complete, so anyone brave/foolish should feel free to update them.
+To run GCC for a single source code, you can run `gcc.manifest` as an executable. The manifest file is actually a script with a shebang that can be automatically loaded in PAL. Use the following commands:
+
+    ./gcc.manifest -o helloworld helloworld.c
+    ./gcc-huge.manifest -o single-gcc single-gcc.c (For some source code, GCC need a HUGE stack size to compile the source code)
 
 In the case that you want to test a locally built gcc than the native gcc in the system, run the following command and replace the manifests:
 
     make gcc-local
-    mv gcc-local.manifest gcc.manifest
-    mv g++-local.manifest g++.manifest
+    make gcc-local.manifest
+    make g++-local.manifest
 
 Building gcc requires a few libraries:
 
@@ -77,7 +80,6 @@ The server should be started manually, and tested by running apache bench from a
 To start the server in multi-threaded environment, run the following commands:
 
 `make start-multithreaded-native-serve` and `make start-multithreaded-graphene-server`.
-
 
 To actually test, you should use _ApacheBench_. _ApacheBench(ab)_ is an http client which can sit/run from any machine. When we benchmark lighttpd on Graphene, provided web server on Graphene is visible outside the host, one must be able to use ab from any of the lab machines. ab provides multiple options like the number of http requests, number of concurrent requests, silent mode, time delay between requests. The Ubuntu/Debian package is `apache2-utils`.
 
@@ -112,7 +114,7 @@ To test Apache server with _ApacheBench_, first we need to start to Apache serve
 
 ## Running Busybox in Graphene
 
-Busybox is a standalone shell including general-purpose system utilities. Running Busybox is a lot easier than running real shells such as Bash, beacuse: first, Busybox can use vfork instead of fork to create new processes. second, Busybox can call itselves as any of the utilities it includes, no need for calling some othe binaries. The scripts and source code for Busybox is store in `LibOS/shim/apps/busybox`. To build the source code with proper manifest, simple run the following commands:
+Busybox is a standalone shell including general-purpose system utilities. Running Busybox is a lot easier than running real shells such as Bash, because: first, Busybox can use _vfork_ instead of _fork_ to create new processes. second, Busybox can call itself as any of the utilities it includes, no need for calling some other binaries. The scripts and source code for Busybox is store in `LibOS/shim/apps/busybox`. To build the source code with proper manifest, simple run the following commands:
 
     cd Shim/shim/test/apps/busybox
     make
@@ -127,5 +129,40 @@ or
 
 ## Running Bash in Graphene
 
+Bash is the most commonly used shell utilities in Linux. Bash can be run as a interactive standalone shell, or execute scripts or binaries immediately. Besides a few built-in commands, Bash mostly relies on other standalone utilities to execute commands given in the shell, such as `ls`, `cat` or `grep`. Therefore, supporting Bash will require supporting all the utility programs that can be potentially used. The scripts and source code for Bash is store in `LibOS/shim/apps/bash`. To build the source code with proper manifest, simple run the following commands:
+
+    cd Shim/shim/test/apps/bash
+    make
+
+To test Bash, you may use the benchmark suites we prepared: one is `bash_test.sh`, and the other is `unixbench`. Run one of the following commands to test Bash:
+
+    ./bash.manifest bash_test.sh [times]
+    ./bash.manifest unixbench.sh [times]
+
+In the case that you want to test a locally built Bash than the native Bash in the system, run the following command and replace the manifests:
+
+    make bash-local
+    make bash-local.manifest
 
 ## Running GNU Make in Graphene
+
+GNU Make is the most commonly used building tool in Linux. GNU Make is one of the most hard-to-implement applications in Graphene because it requires full multi-processing support, Bash support and other potentially used utility programs. The scripts and source code for GNU Make is store in `LibOS/shim/apps/make`. To build the source code with proper manifest, simple run the following commands:
+
+    cd Shim/shim/test/apps/make
+    make
+
+Currently we can only support GNU Make with very specific Makefile scripts, and not able to support other building tools such as _libtool_, _autoconf_ and _automake_. We have prepared some Makefile scripts that are proven working in Graphene:
+
+* `helloworld`: a Makefile script that only compile one source file `helloworld.c`
+* `Graphene LibOS`: eating our own dog food. Compile Graphene Library OS with Graphene Library OS.
+* `bzip2` and `oggenc` 
+
+To test one of those Makefile script in Graphene, run the following commands:
+
+    make clean -C graphene
+    ./make.manifest -C graphene NPROC=<num of processes>
+
+In the case that you want to test a locally built GNU Make than the native GNU Make in the system, run the following command and replace the manifests:
+
+    make make-local
+    make make-local.manifest
