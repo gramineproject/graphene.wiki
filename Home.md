@@ -15,6 +15,8 @@ Graphene has implemented about one third of Linux system calls. Before running a
 
 ### How to build and run Graphene library OS?
 
+Here is a [[Quick Start]] instruction for how to build and run Graphene with minimal commands.
+
 #### Obtaining source code
 
 Graphene can be obtained on _github_. Use the following command to check out the code:
