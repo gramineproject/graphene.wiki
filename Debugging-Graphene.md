@@ -4,7 +4,10 @@ To enable GDB support, the PAL loader and Graphene library OS has implemented th
 
     gdb --args <path to PAL>/libpal.so [executable|manifest file] [arguments] ...
 
-To build Graphene with debug symbols, the source code needs to be compiled with `make debug`.
+To build Graphene with debug symbols, the source code needs to be compiled with `make debug`. Run the following commands in the source tree:
+
+    make clean
+    make debug
 
 ## Debugging Graphene Kernel
 
