@@ -23,6 +23,15 @@ Graphene can be obtained on _github_. Use the following command to check out the
 
 #### Building Graphene
 
+Graphene Library OS is consist of five parts:
+* Instrumented GNU Library C
+* LibOS (a shared library named `libsysdb.so`)
+* PAL, a.k.a Platform Adaption Layer (a shared library named `libpal.so`)
+* Reference monitor (a shared library named `libpal_sec.so`)
+* Minor kernel customization and kernel modules
+
+Please note that Graphene requires building a customized Linux kernel on the host, apart from the library OS itself. It may require some basic knowledge and experience of building and installing Linux kernels.
+
 To build the system, simply run the following commands in the root of thesource tree:
 
     make
