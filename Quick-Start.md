@@ -23,5 +23,6 @@ Please make sure your platform is Ubuntu 12.04 (x86_64), and your kernel version
 ### 4. Run a helloworld program
 
     cd LibOS/shim/test/native
+    make
     ./libpal.so helloworld
 
