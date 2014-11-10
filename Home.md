@@ -7,9 +7,9 @@
 Graphene is currently run on top of AMD64 Linux. We've tested it on 64-bit Ubuntu Linux 12.04 (both Server and Desktop versions). Other distributions of 64-bit Linux may potentially work, but the result is not guaranteed. If you have any problem building/running Graphene on top of other Linux hosts, please contact us. 
 
 To compile Graphene library OS, the following packages are required:
-* Build-essential
-* Autoconf
-* Gawk
+* build-essential
+* autoconf
+* gawk
 
 Graphene has implemented about one third of Linux system calls. Before running any applications, you must confirm if every system call used by the executables and libraries linked is supported, or at least not affecting the functionality of the application if the system call is returned with error code **ENOSYS**. Here is a list of all [[Implemented System Calls]].
 
