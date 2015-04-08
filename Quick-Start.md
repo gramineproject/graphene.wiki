@@ -22,5 +22,5 @@ If you simply want to run Graphene without rebuilding the host kernel, try the f
 
     cd LibOS/shim/test/native
     make
-    ./libpal.so helloworld
+    ./pal helloworld
 
