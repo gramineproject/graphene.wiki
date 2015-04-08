@@ -2,7 +2,7 @@
 
 To enable GDB support, the PAL loader and Graphene library OS has implemented the GDB protocol to notify any loading and unloading of dynamic libraries. The PAL loader will also load a GDB script to enable proper GDB features to make the debugging process easier. To start Graphene with GDB, use the following command to run your application:
 
-    gdb --args <path to PAL>/libpal.so [executable|manifest file] [arguments] ...
+    gdb --args <path to PAL>/pal [executable|manifest file] [arguments] ...
 
 To build Graphene with debug symbols, the source code needs to be compiled with `make debug`. Run the following commands in the source tree:
 
