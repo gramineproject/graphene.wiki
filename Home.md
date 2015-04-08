@@ -55,36 +55,36 @@ To build Graphene library OS with debug symbol, run "`make debug`" instead of "`
 
 #### Start an application in the Graphene Library OS
 
-Graphene library OS uses PAL (libpal.so) as a loader to bootstrap an application in the library OS. To start Graphene, PAL (libpal.so) will have to be run as an executable, with the name of the program, and a "manifest file" given from the command line. Graphene provides three options for specifying the programs and manifest files:
+Graphene library OS uses PAL as a loader to bootstrap an application in the library OS. To start Graphene, PAL will have to be run as an executable, with the name of the program, and a "manifest file" given from the command line. Graphene provides three options for specifying the programs and manifest files:
 
     option 1: (automatic manifest)
-    [PATH_TO_PAL]/libpal.so [PROGRAM] [ARGUMENTS]...
+    [PATH_TO_PAL]/pal [PROGRAM] [ARGUMENTS]...
     (Manifest file: "[PROGRAM].manifest" or "manifest")
 
     option 2: (given manifest)
-    [PATH_TO_PAL]/libpal.so [MANIFEST] [ARGUMENTS]...
+    [PATH_TO_PAL]/pal [MANIFEST] [ARGUMENTS]...
 
     option 3: (manifest as a script)
     [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
     (Manifest must have "#![PATH_TO_PAL]/libpal.so" as the first line)
 
-Using "libpal.so" as loader to start Graphene will not attach the applications
-to the Graphene reference monitor. Tha applications will have better
+Using "pal" as loader to start Graphene will not attach the applications
+to the Graphene reference monitor. The applications will have better
 performance, but no strong security isolation. To attach the applications to
 the Graphene reference monitor, Graphene must be started with the PAL
-reference monitor loader (libpal_sec.so). Graphene provides three options for
-spcifying the programs and manifest files to the loader:
+reference monitor loader (pal_sec). Graphene provides three options for
+specifying the programs and manifest files to the loader:
 
     option 4: (automatic manifest - with reference monitor)
-    [PATH_TO_PAL]/libpal.so [PROGRAM] [ARGUMENTS]...
+    [PATH_TO_PAL]/pal_sec [PROGRAM] [ARGUMENTS]...
     (Manifest file: "[PROGRAM].manifest" or "manifest")
 
     option 5: (given manifest - with reference monitor)
-    [PATH_TO_PAL]/libpal.so [MANIFEST] [ARGUMENTS]...
+    [PATH_TO_PAL]/pal_sec [MANIFEST] [ARGUMENTS]...
 
     option 6: (manifest as a script - with reference monitor)
     [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
-    (Manifest must have "#![PATH_TO_PAL]/libpal.so" as the first line)
+    (Manifest must have "#![PATH_TO_PAL]/pal_sec" as the first line)
 
 Although manifest files are optional for Graphene, running an application usually requires some minimal configuration in its manifest file. A sensible manifest file will include paths to the library OS and GNU library C, environment variables such as `LD_LIBRARY_PATH`, file systems to be mounted, and isolation rules to be enforced in the reference monitor.
 
