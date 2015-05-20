@@ -15,7 +15,57 @@ In fact, even in the PAL source code, we expect part of the code to be host-gene
 To start porting Graphene to a new host, we suggest you to start with a clone of `Pal/src/host/Skeleton`. This directory contains the skeleton of all functions that need to be implemented as part of a fully compatible PAL. However, although we have tried our best to isolate any host-specific code in each host directories, we do not guarantee that the necessary changes are only limited to those directories. It means that you may have to modify other part of the source code, especially Makefile scripts to complete your implementation. 
 
 ## Steps of Porting PAL
-*** Fix compilation issue
+* Step 1: Fix compilation issue
 
 For the first step to port PAL, you want to be able to build PAL as an executable on the target host. After cloning a host-specific directory, first modify `Makefile.am` to adjust compilation rules such as `CC`, `CFLAGS`, `LDFLAGS`, `AS` and `ASFLAGS`. You will also have to define the name of loader, and the reference monitor loader, if there is going to one, as target `pal` and `pal_sec` in `Makefile.am.`
+
+* Step 2: Build a loader
+
+PAL needs to run on the target host like a regular executable. To run Graphene Library OS, PAL must initialize the proper environments and load the applications as well as library OS in the form of Linux ELF binaries. To start the implemention of PAL loader, we suggest you begin with the following APIs in your host-specific directory:
+
+1. `db_main.c`: this files need to contain the entry function of your loader (the 'main' function) and APIs to retrieve host-specific information. The definition of the APIs are as follows:
+
++ `_DkGetPagesize`(Required): Return the architecture page size of the target platform.
++ `_DkGetAllocationAlignment`(Required): Return the allocation alignment (granularity) of the target platform. Some platforms will have to different allocation alignment than page size.
++ `_DkGetAvailableUserAddressRange`(Required): PAL needs to provide a user address range which can be flexibly used by applications. None of these addresses should be used by PAL internally.
++ `_DkGetProcessId`(Required): Return an unique process ID for each process.
++ `_DkGetHostId`(Optional): Return an unique host ID for each host.
++ `_DkGetCPUInfo`(Optional): Retireve CPU information such as vendor ID, model name, etc.
+
+The entry function in `db_main.c` must eventually call the generic entry point `pal_main`. The definition of `pal_main` is:
+
+    void pal_main (PAL_NUM pal_token,           /* a token to identify processes in the same sandbox */
+                   void * pal_addr,             /* base address of PAL */
+                   const char * pal_name,       /* name of PAL loader */
+                   PAL_HANDLE parent_handle,    /* handle for parent process, NULL if it's the first process */
+                   PAL_HANDLE thread_handle,    /* handle for the first thread in the process */
+                   PAL_HANDLE exec_handle,      /* handle for executable to run */
+                   PAL_HANDLE manifest_handle); /* handle for manifest file */
+
+2. `pal_host.h`: this file needs to define the member of `PAL_HANDLE` for handles of files, devices, pipes, sockets, threads, processes, etc.
+
+3. `db_files.c`: To implement a basic loader, you have to specify how to open, read, and map an executable file. At least `file_open`, `file_read`, `file_map` , `file_attrquery`, `file_attrquerybyhdl` must be implemented to load a basic HelloWorld program.
+
+4. `db_memory.c`: the same as `db_files.c`, this file also contain APIs essential to PAL loader. At least `_DkCheckMemoryMappable`, `_DkVirtualMemoryAlloc`, `_DkVirtualMemoryFree`, `_DkVirtualMemoryProtect` must be implemented.
+
+5. `db_rtld.c`: This file must handle how symbols are resolved against PAL loader itself, to discover the entry address of host ABI. If the PAL loader is a Linux ELF binary, you may simply add a `link_map` to the `loaded_maps` list. Otherwise, you need to implement `resolve_rtld` function to return addresses of host ABI by names.
+
+(Optional) You may implement `_DkDebugAddMap` and `_DkDebugDelMap` if you want to use host-specific debugger such as GDB to debug applications in Graphene.
+
+* Step 3: Test a HelloWorld program without loading library OS
+
+In `Pal/test`, we provide test program which can run without library OS, and directly use PAL Host ABI. If you can successfully run a HelloWorld program, Congratulations! You already have a working PAL loader.
+
+* Step 4: Implementing the whole PAL Host ABI
+
+Now it is time to complete the whole implementation of PAL Host ABI. Once you have finished implementation, use the **regression test** to confirm whether your implementation is compatible to PAL Host ABI. To run the regression test, do the following steps:
+
+    Graphene % cd Pal/regression
+    Graphene/Pal/regression % make regression
+
+
+    Basic Bootstrapping:
+    [Success] Basic Bootstrapping
+    [Success] Control Block: Executable Name
+    ...
 
