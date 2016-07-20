@@ -44,11 +44,10 @@ _PAL_NUM_ and _PAL_FLG_ represent the integers used for numbers and flags. On x8
   
 #### Pointers, Buffers and Strings
 
-_PAL_PTR_, _PAL_BUF_ and _PAL_STR_ represent the pointers that point to memory, buffers and strings.  On x86_64, they are defined as follows:
+_PAL_PTR_ and _PAL_STR_ represent the pointers that point to memory, buffers and strings.  On x86_64, they are defined as follows:
 
     typedef const char *  PAL_STR;
-    typedef const void *  PAL_PTR;
-    typedef void *        PAL_BUF;
+    typedef void *        PAL_PTR;
 
 #### Boolean Values
 
