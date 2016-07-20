@@ -1,9 +1,9 @@
 We prepared and tested the following applications in Graphene library OS. These applications can be directly built and run from the Graphene library OS source.
 
 * [[LMBench (v2.5) | Run Applications in Graphene#running lmbench in graphene]]
-* [[GCC | Run Applications in Graphene#running gcc in graphene ]]
 * [[Python | Run Applications in Graphene#running python in graphene]]
 * [[R | Run Applications in Graphene#running r in graphene]]
+* [[GCC | Run Applications in Graphene#running gcc in graphene ]]
 * [[Lighttpd | Run Applications in Graphene#running lighttpd in graphene]]
 * [[Apache | Run Applications in Graphene#running apache in graphene]]
 * [[Busybox | Run Applications in Graphene#running busybox in graphene]]
@@ -161,7 +161,7 @@ To run busybox, either to run a shell or a utility, you may directly run busybox
 
 or
 
-    ./busybox.manfest ls -l (to list local directory)
+    ./busybox.manifest ls -l (to list local directory)
 
 ## Running Bash in Graphene
 
@@ -178,7 +178,7 @@ To test Bash, you may use the benchmark suites we prepared: one is `bash_test.sh
 In the case that you want to test a locally built Bash than the native Bash in the system, run the following command and replace the manifests:
 
     make bash-local
-    make bash-local.manifest
+    make
 
 ## Running GNU Make in Graphene
 
@@ -207,6 +207,7 @@ In the case that you want to test a locally built GNU Make than the native GNU M
 
 We have tested OpenJDK 1.6 and 1.7 in Graphene library OS. Newer versions of OpenJDK can potentially work, but there is no guarantee. To build OpenJDK 1.7 and generated the manifest, run the following commands:
 
+    cd Lib/shim/test/apps/openjdk
     make
 
 The building will take several minutes and require network connection to download packages. After building OpenJDK, use the following script to run a Java program:
