@@ -35,7 +35,36 @@ To run the tcp and udp latency tests:
 
 ## Running Python in Graphene
 
+To run Python, first prepare the manifest:
+
+    cd LibOS/shim/test/apps/python
+    make
+
+You can run `python.manifest` as an executable to load any script. The manifest file is actually a script with a shebang that can be automatically loaded in PAL. Use the following commands:
+
+    ./python.manifest scripts/helloworld.py
+    ./python.manifest scripts/fibonacci.py
+
+In the case that you want to test a locally built python than the native python in the system, run the following command and replace the manifests:
+
+    make python-local
+    make
+
 ## Running R in Graphene
+
+To run R, first prepare the manifest:
+
+    cd LibOS/shim/test/apps/r
+    make
+
+You can run `R.manifest` as an executable to load any script. The manifest file is actually a script with a shebang that can be automatically loaded in PAL. Use the following commands:
+
+    ./R.manifest scripts/sample.r
+
+In the case that you want to test a locally built R than the native R in the system, run the following command and replace the manifests:
+
+    make R-local
+    make
 
 ## Running GCC in Graphene
 
@@ -59,8 +88,7 @@ To run GCC for a single source code, you can run `gcc.manifest` as an executable
 In the case that you want to test a locally built gcc than the native gcc in the system, run the following command and replace the manifests:
 
     make gcc-local
-    make gcc-local.manifest
-    make g++-local.manifest
+    make
 
 Building gcc requires a few libraries:
 
@@ -173,6 +201,7 @@ To test one of those Makefile script in Graphene, run the following commands:
 In the case that you want to test a locally built GNU Make than the native GNU Make in the system, run the following command and replace the manifests:
 
     make make-local
-    make make-local.manifest
+    make
 
 ## Running OpenJDK in Graphene
+
