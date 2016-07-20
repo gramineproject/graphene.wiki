@@ -1,12 +1,15 @@
-We prepared and tested the following applications in Graphene library OS. These applications can be directly build and run from the Graphene library OS source.
+We prepared and tested the following applications in Graphene library OS. These applications can be directly built and run from the Graphene library OS source.
 
 * [[LMBench (v2.5) | Run Applications in Graphene#running lmbench in graphene]]
 * [[GCC | Run Applications in Graphene#running gcc in graphene ]]
+* [[Python | Run Applications in Graphene#running python in graphene]]
+* [[R | Run Applications in Graphene#running r in graphene]]
 * [[Lighttpd | Run Applications in Graphene#running lighttpd in graphene]]
 * [[Apache | Run Applications in Graphene#running apache in graphene]]
 * [[Busybox | Run Applications in Graphene#running busybox in graphene]]
 * [[Bash | Run Applications in Graphene#running bash in graphene]]
 * [[GNU Make | Run Applications in Graphene#running gnu make in graphene]]
+* [[OpenJDK 1.7 | Run Applications in Graphene#running openjdk in graphene]]
 
 ## Running LMBench in Graphene
 
@@ -29,6 +32,10 @@ To run the tcp and udp latency tests:
      ./pal lat_udp -s &        # starts a server
      ./pal lat_udp 127.0.0.1   # starts a client
      ./pal lat_udp -127.0.0.1  # kills the server
+
+## Running Python in Graphene
+
+## Running R in Graphene
 
 ## Running GCC in Graphene
 
@@ -167,3 +174,5 @@ In the case that you want to test a locally built GNU Make than the native GNU M
 
     make make-local
     make make-local.manifest
+
+## Running OpenJDK in Graphene
