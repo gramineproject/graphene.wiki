@@ -20,7 +20,7 @@ To port applications into SGX enclaves with Graphene Library OS, the process is 
 
 The support for SGX in Graphene library OS is currently developed on top of 64-bit Ubuntu Linux. To build with SGX support, first the prerequisite of Graphene is required (see here: [[Prerequisite of Graphene | Home#what-is-the-prerequisite-of-running-my-applications-in-graphene]]). The signer used on the developers' side requires Python 2.7+ and OpenSSL (optional).
 
-### On Developers' Side
+### Developers' Side
 
 *Building Graphene Library OS and signing applications does NOT require SGX-enabled CPUs or Intel SGX SDK!*
 
@@ -36,7 +36,7 @@ After signing the application, users may ship the application files with the bui
 
 If you are simply testing the applications, you may build an run the applications on the same host (SGX-enabled). In real use cases, building and running the applications on the same host is mostly meaningless.
 
-### On Untrusted Hosts' Side
+### Untrusted Hosts' Side
 
 To run the applications in SGX enclave with Graphene library OS, the untrusted hosts must have SGX-enabled CPUs, with the Intel SGX SDK installed. Download and install the SDK from the official Intel github repositories: <https://github.com/01org/linux-sgx> and <https://github.com/01org/linux-sgx-driver>
 
