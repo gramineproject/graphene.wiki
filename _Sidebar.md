@@ -8,6 +8,7 @@
 
 ## Intel SGX Support
 * [[Introduction to Intel SGX Support]]
+* [[Quick Start - SGX]]
 
 ## Developer's Guide
 * [[Debugging Graphene]]
