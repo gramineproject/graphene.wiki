@@ -4,14 +4,18 @@
 
 ### What is the prerequisite of running my applications in Graphene?
 
-Graphene is currently run on top of AMD64 Linux. We've tested it on 64-bit Ubuntu Linux 12.04 (both Server and Desktop versions). Other distributions of 64-bit Linux may potentially work, but the result is not guaranteed. If you have any problem building/running Graphene on top of other Linux hosts, please contact us. 
+Graphene is developed on top of 64-bit Linux, to run 64-bit Linux applications. We've tested it on 64-bit Ubuntu Linux up to 15.04 (both Server and Desktop versions). Other distributions of 64-bit Linux can potentially work, but the result is not guaranteed. If you have any problem building or running Graphene on top of other Linux hosts, please contact us. 
 
 To compile Graphene library OS, the following packages are required:
 * build-essential
 * autoconf
 * gawk
 
-Graphene has implemented about one third of Linux system calls. Before running any applications, you must confirm if every system call used by the executables and libraries linked is supported, or at least not affecting the functionality of the application if the system call is returned with error code **ENOSYS**. Here is a list of all [[Implemented System Calls]].
+Graphene has implemented about one third of Linux system calls, to support native, unmodified Linux applications. Before running any application, you must confirm if every system call required by the application executables and libraries is supported, or at least not affecting the functionality of the application if the system call is returned with error code **ENOSYS**. Here is a list of all [[Implemented System Calls]].
+
+### What are the other hosts that Graphene can run on top of?
+
+Graphene Library OS can run Linux applications on top of any hosts that Graphene Library OS has been ported to. Porting Graphene Library OS to a new host requires implementing the [[PAL Host ABI]] using the host ABI. Currently we have ported Graphene Library OS to **64-bit FreeBSD** and **64-bit Linux with Intel SGX**. More supported hosts are expected in the future. 
 
 ### How to build and run Graphene library OS?
 
@@ -92,15 +96,14 @@ Here is an example of manifest files:
 
     loader.preload = file:LibOS/shim/src/libsysdb.so
     loader.env.LDL_LIBRAY_PATH = /lib
-    fs.mount.root.type = chroot
-    fs.mount.root.uri = file:/
-    fs.mount.other.glibc.type = chroot
-    fs.mount.other.glibc.path = /lib
-    fs.mount.other.glibc.uri = file:LibOS/build
+
+    fs.mount.libc.type = chroot
+    fs.mount.libc.path = /lib
+    fs.mount.libc.uri = file:LibOS/build
 
 More examples can be found in the test directories (`LibOS/shim/test`). We have also tested several commercial applications such as GCC, Bash and Apache, and the manifest files that bootstrap them in Graphene are provided in the individual directories.
 
-For the full documentation of the Graphene manifest syntax, please see this page: [[Graphene Manifest Syntax]].
+For the full documentation of the Graphene manifest syntax, please see this page: [[Manifest Syntax]].
 
 More details of running tested/benchmarked applications in Graphene, please see this page: [[Run Applications in Graphene]].
 
@@ -108,7 +111,7 @@ More details of running tested/benchmarked applications in Graphene, please see 
 
 Some documentations that might be helpful:
 
-* [[Graphene Host ABI]]
+* [[PAL Host ABI]]
 * [[Port Graphene to Other hosts]]
 
 ### How to contact the maintainers?
