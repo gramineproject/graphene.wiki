@@ -12,7 +12,7 @@ The result of native runs can be found in `lmbench-2.5/results/linux`. The resul
     cd LibOS/shim/test/apps/lmbench
     cd lmbench-2.5/bin/linux/
     ./lat_syscall null        # run the specific test, for example, lat_syscall
-    ./pal lat_syscall null    # run lat_syscall file in Graphene
+    ./pal lat_syscall null    # run lat_syscall in Graphene
 
 To run the tcp and udp latency tests:
 
