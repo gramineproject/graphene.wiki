@@ -51,7 +51,7 @@ Please note that the building process may pause before building the Linux kernel
   - `CONFIG_GRAPHENE_BULK_IPC=y`
   - `CONFIG_GRAPHENE_ISOLATE=y`
 
-For more detail please read this page: [[How to build Graphene Kernel|Building Kernel]].
+For more detail please read this page: [[How to build Graphene Kernel|Building Linux Kernel Support]].
 
 Each part of Graphene can be built separately in the subdirectories.
 
