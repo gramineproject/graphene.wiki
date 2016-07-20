@@ -4,10 +4,6 @@ The LMBench source and scripts are stored in directory `LibOS/shim/test/apps/lmb
 
     cd LibOS/shim/test/apps/lmbench
     make        # compile source of lmbench and set up manifests as target of graphene tests
-
-    make config-native       # set up config file for native test
-    make config-graphene     # set up config file for graphene test, it will be the same setting as the native test
-
     make test-native         # run the whole package in native environment
     make test-graphene       # run the whole package in graphene library OS
 
