@@ -57,5 +57,6 @@ This syntax specifies how the FSes are mounted inside the library OSes. This syn
 ### Network-related (required by LibOS and reference monitor)
 
 #### Allowed network connection
-    net.rules.[identifier]=[local address]:[local port[-local port]]:[remote address]:[remote port[-remote port]]
+    net.allow_bind.[identifier]=[local address]:[local port[-local port]]
+    net.allow_peer.[identifier]=[remote address]:[remote port[-remote port]]
 This syntax specifies the network rules for creating connection or binding on local interfaces. Local/remote addresses may be IPv4 or IPv6 addresses, and local/remote ports can be one single port number or a port range. Any of the addresses or ports can be empty to indicate _ANY_ address or port.
