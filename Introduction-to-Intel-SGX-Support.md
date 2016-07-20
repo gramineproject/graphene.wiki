@@ -14,7 +14,7 @@ Graphene Library OS provides the OS features needed by the applications, right i
 
 ### Prerequisite
 
-### On the developer side
+### On Developers' Side
 
 To build Graphene Library OS with Intel SGX support, simply run `make SGX=1` instead of `make`. `DEBUG=1` can be used to build with debug symbols. Using `make SGX=1` in the test or regression directory will automatically generate the enclave
 signatures (in .sig files).
@@ -31,5 +31,7 @@ A Linux driver must be installed before runing Graphene Library OS in enclaves. 
     make
     (The console will be prompted to ask for the path of Intel SGX driver code)
     sudo ./load.sh
+
+### On Untrusted Hosts' Side
 
 Finally generating the runtime enclave tokens by running "make SGX_RUN=1".
