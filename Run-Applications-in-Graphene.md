@@ -4,7 +4,7 @@ We prepared and tested the following applications in Graphene library OS. These 
 * [[GCC | Run Applications in Graphene#running gcc in graphene ]]
 * [[Lighttpd | Run Applications in Graphene#running lighttpd in graphene]]
 * [[Apache | Run Applications in Graphene#running apache in graphene]]
-* [[Busybox | Run Applications in Graphene#rRunning busybox in graphene]]
+* [[Busybox | Run Applications in Graphene#running busybox in graphene]]
 * [[Bash | Run Applications in Graphene#running bash in graphene]]
 * [[GNU Make | Run Applications in Graphene#running gnu make in graphene]]
 
