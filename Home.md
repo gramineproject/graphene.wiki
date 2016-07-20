@@ -1,10 +1,10 @@
-### What is Graphene library OS?
+## What is Graphene library OS?
 
 **Graphene library OS** is a project to provide lightweight guest OSes with support for Linux multi-process applications. Comparable to virtual machines, Graphene runs applications in an isolated environment, with virtualization benefits such as guest customization, platform independence and migration. The work is published in the proceeding of [Eurosys 2014](http://www.oscar.cs.stonybrook.edu/papers/files/tsai14graphene.pdf).
 
 Graphene Library OS can support running Linux applications with the latest **Intel SGX (Software Guard Extension)** technologies. With Intel SGX, applications are secured in hardware-encrypted memory regions (so called **enclaves**), and no malicious software stack or hardware attack such as cold-boot attack can retrieve the application secret. Graphene Library OS can support native application to run in enclaves, without the porting efforts that developers usually have to pay. For more information, see [[Introduction to Intel SGX Support]].
 
-### What is the prerequisite of running my applications in Graphene?
+## What is the prerequisite of running my applications in Graphene?
 
 Graphene is developed on top of 64-bit Linux, to run 64-bit Linux applications. We've tested it on 64-bit Ubuntu Linux up to 15.04 (both Server and Desktop versions). Other distributions of 64-bit Linux can potentially work, but the result is not guaranteed. If you have any problem building or running Graphene on top of other Linux hosts, please contact us. 
 
@@ -19,17 +19,17 @@ Graphene has implemented about one third of Linux system calls, to support nativ
 
 Graphene Library OS can run Linux applications on top of any hosts that Graphene Library OS has been ported to. Porting Graphene Library OS to a new host requires implementing the [[PAL Host ABI]] using the host ABI. Currently we have ported Graphene Library OS to **64-bit FreeBSD** and **64-bit Linux with Intel SGX**. More supported hosts are expected in the future. 
 
-### How to build and run Graphene library OS?
+## How to build and run Graphene library OS?
 
 Here is a [[Quick Start]] instruction for how to build and run Graphene with minimal commands.
 
-#### Obtaining source code
+### Obtaining source code
 
 Graphene can be obtained on _github_. Use the following command to check out the code:
 
 `git clone https://github.com/oscarlab/graphene.git`
 
-#### Building Graphene
+### Building Graphene
 
 Graphene Library OS is consist of five parts:
 * Instrumented GNU Library C
@@ -59,7 +59,7 @@ Each part of Graphene can be built separately in the subdirectories.
 
 To build Graphene library OS with debug symbol, run "`make DEBUG=1`" instead of "`make`". For more information about debugging Graphene library OS, please read this page: [[How to debug Graphene|Debugging Graphene]]
 
-#### Start an application in the Graphene Library OS
+### Run an application in the Graphene Library OS
 
 Graphene library OS uses PAL as a loader to bootstrap an application in the library OS. To start Graphene, PAL will have to be run as an executable, with the name of the program, and a "manifest file" given from the command line. Graphene provides three options for specifying the programs and manifest files:
 
@@ -109,14 +109,14 @@ For the full documentation of the Graphene manifest syntax, please see this page
 
 More details of running tested/benchmarked applications in Graphene, please see this page: [[Run Applications in Graphene]].
 
-### How do I contribute to the project? 
+## How do I contribute to the project? 
 
 Some documentations that might be helpful:
 
 * [[PAL Host ABI]]
 * [[Port Graphene PAL to Other hosts]]
 
-### How to contact the maintainers?
+## How to contact the maintainers?
 
 For any questions or bug reports, please contact us:
 
