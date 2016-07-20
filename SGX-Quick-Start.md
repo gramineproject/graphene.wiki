@@ -1,0 +1,46 @@
+## Quick Start to run applications in enclaves
+
+If you simply want to build and run Graphene on the same host, try the following steps:
+
+*Make sure the Intel SGX Linux SDK and driver are installed!*
+
+*If not, check these two repositories: <https://github.com/01org/linux-sgx> and <https://github.com/01org/linux-sgx-driver>
+
+### 1. prepare a signing key
+
+    cd Pal/src/host/Linux-SGX/signer
+    openssl genrsa -3 -out enclave-key.pem 3072
+
+### 2. build PAL
+
+    cd Pal/src
+    make SGX=1
+
+### 3. build and install Graphene SGX driver
+
+    cd Pal/src/host/Linux-SGX/sgx-driver
+    make
+    sudo ./load.sh
+
+### 4. build the library OS
+
+    cd LibOS
+    make
+
+### 5. Run a helloworld program
+
+    cd LibOS/shim/test/native
+    make SGX=1
+    make SGX_RUN=1
+    ./pal helloworld
+
+### 6. Run LMBench
+
+    cd LibOS/shim/test/apps/lmbench
+    make SGX=1
+    make SGX_RUN=1
+    cd lmbemch-2.5/bin/linux
+    ./pal lat_syscall null
+    ./pal lat_syscall open
+    ./pal lat_syscall read
+    ./pal lat_proc fork
