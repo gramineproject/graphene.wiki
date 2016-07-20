@@ -1,12 +1,12 @@
 We prepared and tested the following applications in Graphene library OS. These applications can be directly build and run from the Graphene library OS source.
 
 * [[LMBench (v2.5) | Run Applications in Graphene#running lmbench in graphene]]
-* [[GCC | Run Applications in Graphene#Running GCC in Graphene ]]
-* [[Lighttpd | Run Applications in Graphene#Running Lighttpd in Graphene]]
-* [[Apache | Run Applications in Graphene#Running Apache in Graphene]]
-* [[Busybox | Run Applications in Graphene#Running Busybox in Graphene]]
-* [[Bash | Run Applications in Graphene#Running Bash in Graphene]]
-* [[GNU Make | Run Applications in Graphene#Running GNU Make in Graphene]]
+* [[GCC | Run Applications in Graphene#running gcc in graphene ]]
+* [[Lighttpd | Run Applications in Graphene#running lighttpd in graphene]]
+* [[Apache | Run Applications in Graphene#running apache in graphene]]
+* [[Busybox | Run Applications in Graphene#rRunning busybox in graphene]]
+* [[Bash | Run Applications in Graphene#running bash in graphene]]
+* [[GNU Make | Run Applications in Graphene#running gnu make in graphene]]
 
 ## Running LMBench in Graphene
 
