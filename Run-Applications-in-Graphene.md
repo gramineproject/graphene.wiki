@@ -16,14 +16,13 @@ The result of native runs can be found in `lmbench-2.5/results/linux`. The resul
     cd LibOS/shim/test/apps/lmbench
     cd lmbench-2.5/bin/linux/
     ./lat_syscall null        # run the specific test, for example, lat_syscall
-    cd ../graphene
-    ./lat_syscall null        # the lat_syscall file in lmbench-2.5/bin/graphene directory is actually a manifest file with shebang
+    ./pal lat_syscall null    # run lat_syscall file in Graphene
 
 To run the tcp and udp latency tests:
 
-     lat_udp -s         # starts a server
-     lat_udp 127.0.0.1  # starts a client
-     lat_udp -127.0.0.1 # kills the server
+     [./pal lat_udp | ./lat_udp] -s &        # starts a server
+     [./pal lat_udp | ./lat_udp] 127.0.0.1   # starts a client
+     [./pal lat_udp | ./lat_udp] -127.0.0.1  # kills the server
 
 ## Running GCC in Graphene
 
@@ -38,10 +37,6 @@ To test compiling those source file, first prepare gcc manifest to compile the p
 
     cd LibOS/shim/test/apps/gcc
     make
-
-To run all the tests, including native runs and graphene runs, use the following commands:
-
-    make test
 
 To run GCC for a single source code, you can run `gcc.manifest` as an executable. The manifest file is actually a script with a shebang that can be automatically loaded in PAL. Use the following commands:
 
