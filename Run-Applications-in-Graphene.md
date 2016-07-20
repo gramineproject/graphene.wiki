@@ -1,6 +1,6 @@
 We prepared and tested the following applications in Graphene library OS. These applications can be directly build and run from the Graphene library OS source.
 
-* [[LMBench (v2.5) | Run Applications in Graphene#Running LMBench in Graphene]]
+* [[LMBench (v2.5) | Run Applications in Graphene#running lmbench in graphene]]
 * [[GCC | Run Applications in Graphene#Running GCC in Graphene ]]
 * [[Lighttpd | Run Applications in Graphene#Running Lighttpd in Graphene]]
 * [[Apache | Run Applications in Graphene#Running Apache in Graphene]]
