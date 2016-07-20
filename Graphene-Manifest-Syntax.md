@@ -48,32 +48,14 @@ This syntax enables the checkpointing feature, which will be triggered when inte
 
 ### FS-related (required by LibOS and reference monitor)
 
-#### Initial working directory
-    fs.start_dir=[PATH]
-This syntax specifies the initial working directory when the library OS starts.
-
-#### Primary FS (REQUIRE if reference monitor is used)
-    fs.mount.root.type=[chroot|...]
-    fs.mount.root.uri=[URI]
-This syntax specifies how the primary FS should be mounted in the library OSes. The available FS types are determined by the library OSes, and the URI will be interpreted according to the FS. For example, a _chroot_ FS will mount a directory or file on the host (as the URI) to a path inside the library OS ("/" for primary FS). If no primary FS is given in the manifest file, the library OS will mount the directory where the loader (_libpal.so_) starts running as the primary FS.
-
-#### Console device
-    fs.mount.tty.type=[chroot|...]
-    fs.mount.tty.uri=[URI]
-This syntax specifies how the console device is determined. Mostly we use _chroot_ FS to mount _dev:tty_ as the console device.
-
-#### Other FSes (REQUIRED)
-    fs.mount.other.[identifier].path=[PATH]
-    fs.mount.other.[identifier].type=[chroot|...]
-    fs.mount.other.[identifier].uri=[URI]
-This syntax specifies how the other FSes are mounted inside the library OSes. This syntax is almost required for all binaries, because the GNU Library C must be at least mounted somewhere in the library OSes.
+#### Mount points (REQUIRED)
+    fs.mount.[identifier].path=[PATH]
+    fs.mount.[identifier].type=[chroot|...]
+    fs.mount.[identifier].uri=[URI]
+This syntax specifies how the FSes are mounted inside the library OSes. This syntax is almost required for all binaries, because the GNU Library C must be at least mounted somewhere in the library OSes.
 
 ### Network-related (required by LibOS and reference monitor)
 
 #### Allowed network connection
     net.rules.[identifier]=[local address]:[local port[-local port]]:[remote address]:[remote port[-remote port]]
 This syntax specifies the network rules for creating connection or binding on local interfaces. Local/remote addresses may be IPv4 or IPv6 addresses, and local/remote ports can be one single port number or a port range. Any of the addresses or ports can be empty to indicate _ANY_ address or port.
-
-#### Port rebasing on localhost
-    net.rebase_on_lo=[NUM]
-This syntax specifies how local port numbers are rebased. For example, if local port numbers are rebased by 8000, a _port 80_ will be rebased as _port 8080_ on the host. This option will not affect remote port numbers. 
