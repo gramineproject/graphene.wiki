@@ -7,7 +7,7 @@ To enable GDB support, the PAL loader and Graphene library OS has implemented th
 To build Graphene with debug symbols, the source code needs to be compiled with `make debug`. Run the following commands in the source tree:
 
     make clean
-    make debug
+    make DEBUG=1
 
 ## Debugging Graphene Kernel
 
