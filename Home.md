@@ -114,7 +114,7 @@ More details of running tested/benchmarked applications in Graphene, please see 
 Some documentations that might be helpful:
 
 * [[PAL Host ABI]]
-* [[Port Graphene to Other hosts]]
+* [[Port Graphene PAL to Other hosts]]
 
 ### How to contact the maintainers?
 
