@@ -40,7 +40,7 @@ If you simply want to build and run Graphene on the same host, try the following
     make SGX=1
     make SGX_RUN=1
     cd lmbemch-2.5/bin/linux
-    ./pal lat_syscall null
-    ./pal lat_syscall open
-    ./pal lat_syscall read
-    ./pal lat_proc fork
+    ./pal_loader lat_syscall null
+    ./pal_loader lat_syscall open
+    ./pal_loader lat_syscall read
+    ./pal_loader lat_proc fork
