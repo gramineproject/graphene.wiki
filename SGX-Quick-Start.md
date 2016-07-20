@@ -1,4 +1,4 @@
-## Quick Start to run applications in enclaves
+## Quick Start to Run Applications in Intel SGX Enclaves
 
 If you simply want to build and run Graphene on the same host, try the following steps:
 
