@@ -1,8 +1,8 @@
 ## Basics
-* [[Introduction to Graphene Library OS | Home]]
+* [[Introduction to Graphene | Home]]
 * [[Quick Start]]
 * [[Run Applications in Graphene]]
-* [[Graphene Manifest Syntax]]
+* [[Manifest Syntax]]
 * [[Implemented System Calls]]
 * [[Building Linux Kernel Support]]
 
@@ -11,7 +11,7 @@
 
 ## Developer's Guide
 * [[Debugging Graphene]]
-* [[Graphene Host ABI]]
-* [[Port Graphene to Other hosts]]
+* [[PAL Host ABI]]
+* [[Port Graphene PAL to Other Hosts]]
 
 
