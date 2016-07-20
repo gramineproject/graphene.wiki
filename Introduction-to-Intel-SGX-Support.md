@@ -22,9 +22,9 @@ The support for SGX in Graphene library OS is currently developed on top of 64-b
 
 ### Developers' Side
 
-*Building Graphene Library OS and signing applications does NOT require SGX-enabled CPUs or Intel SGX SDK!*
-
 To build Graphene Library OS with Intel SGX support, simply run `make SGX=1` instead of `make` at the root of the source tree (or in Pal directory if the rest of the source is already built). Like the regular Graphene, `DEBUG=1` can be used to build with debug symbols. After compiling the source, a PAL enclave binary (`libpal-enclave.so`) will be created, along with the untrusted loader (`pal-sgx`) to load the enclave.
+
+Note that building Graphene Library OS and signing the applications does NOT require SGX-enabled CPUs or Intel SGX SDK on the developers' machines (except for testing purposes).
 
 A 3072-bit RSA private key (PEM format) is required for signing the applications. The default enclave key is supposed to be placed in `Pal/src/host/Linux-SGX/signer/enclave-key.pem`, or can be specified through environment variable `SGX_ENCLAVE_KEY when building Graphene with Intel SGX support. If you don't have a private key, create it with the following command:
 
@@ -34,7 +34,9 @@ To port an application into SGX enclave, developers must use the Graphene signin
 
 After signing the application, users may ship the application files with the built Graphene Library OS, along with a SGX-specific manifest and the signatures, to the untrusted hosts that are enabled with Intel SGX. Please note that all supporting binaries must be shipped and placed at the same path as on the developers' host. For security reasons, Graphene library OS will not allow loading any binaries that are not signed.
 
-If you are simply testing the applications, you may build an run the applications on the same host (SGX-enabled). In real use cases, building and running the applications on the same host is mostly meaningless.
+For applications that are prepared in the Graphene library source, such as GCC, Apache and OpenJDK (more are listed in [[Run Applications in Graphene]]), just type 'make SGX=1' in the correspondent directories. The applications can be found in `LibOS/shim/test/apps`. The scripts are automated to build and sign the applications that are ready for shipment.
+
+If you are simply testing the applications, you may build an run the applications on the same host (must be SGX-enabled). In real use cases, building and running the applications on the same host is mostly meaningless.
 
 ### Untrusted Hosts' Side
 
@@ -47,3 +49,19 @@ A Graphene SGX driver also needs to be installed on the untrusted host. Simply r
     (The console will be prompted to ask for the path of Intel SGX driver code)
     sudo ./load.sh
 
+If the Graphene SGX driver is successfully installed, and the Intel SDK aesmd service is up and running (see [here](https://github.com/01org/linux-sgx#start-or-stop-aesmd-service) for more information), we can acquire enclave token to launch Graphene library OS. Use the token tool `Pal/src/host/Linux-SGX/pal-sgx-gettoken` to connect with the aesmd service and retrieve the token.
+
+For applications that are prepared in the Graphene library OS source, just type 'make SGX_RUN=1' in the correspondent directories. The scripts are automated to retrieve the tokens for the applications.
+
+With the manifest (`.manifest.sgx`), the signature (`.sig`) and the token (`.token`) ready, we can now launch Graphene Library OS to run the application. Graphene provides three options for specifying the programs and manifest files:
+
+    option 1: (automatic manifest)
+    [PATH_TO_PAL]/pal [PROGRAM] [ARGUMENTS]...
+    (Manifest file: "[PROGRAM].manifest.sgx")
+
+    option 2: (given manifest)
+    [PATH_TO_PAL]/pal [MANIFEST] [ARGUMENTS]...
+
+    option 3: (manifest as a script)
+    [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
+    (Manifest must have "#![PATH_TO_PAL]/pal" as the first line)
