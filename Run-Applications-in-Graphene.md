@@ -59,7 +59,7 @@ To run R, first prepare the manifest:
 
 You can run `R.manifest` as an executable to load any script. The manifest file is actually a script with a shebang that can be automatically loaded in PAL. Use the following commands:
 
-    ./R.manifest scripts/sample.r
+    ./R.manifest -f scripts/sample.r
 
 In the case that you want to test a locally built R than the native R in the system, run the following command and replace the manifests:
 
@@ -205,3 +205,12 @@ In the case that you want to test a locally built GNU Make than the native GNU M
 
 ## Running OpenJDK in Graphene
 
+We have tested OpenJDK 1.6 and 1.7 in Graphene library OS. Newer versions of OpenJDK can potentially work, but there is no guarantee. To build OpenJDK 1.7 and generated the manifest, run the following commands:
+
+    make
+
+The building will take several minutes and require network connection to download packages. After building OpenJDK, use the following script to run a Java program:
+
+    ./run-java -cp classes HelloWorld
+
+In `run-jave` we specify the OpenJDK options to limit the resource used by the OpenJDK VM. We do not suggest running OpenJDK without these options, because the assumptions made by OpenJDK may cause Graphene library OS to crash.
