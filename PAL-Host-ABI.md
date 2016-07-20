@@ -138,7 +138,7 @@ This API deallocates a previously allocated memory mapping. Both _addr_ and _siz
     PAL_BOL
     DkVirtualMemoryProtect (PAL_PTR addr, PAL_NUM size, PAL_FLG prot);
 
-This API modified the hardware protection of a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc|Graphene Host ABI#DkVirtualMemoryAlloc]].
+This API modified the hardware protection of a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc|PAL Host ABI#DkVirtualMemoryAlloc]].
 
 ### Process Creation
 
@@ -253,7 +253,7 @@ This API deletes files or directories on the host, or shut down connection of TC
     DkStreamMap (PAL_HANDLE handle, PAL_PTR address, PAL_FLG prot,
                  PAL_NUM offset, PAL_NUM size);
 
-This API maps files to virtual memory of the current process. _address_ can be NULL or a valid address that are aligned by the allocation alignment. _offset_ and _size_ have to be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc|Graphene Host ABI#DkVirtualMemoryAlloc]].
+This API maps files to virtual memory of the current process. _address_ can be NULL or a valid address that are aligned by the allocation alignment. _offset_ and _size_ have to be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc|PAL Host ABI#DkVirtualMemoryAlloc]].
 
 #### DkStreamUnmap
 
@@ -523,7 +523,7 @@ This API flushes the instruction cache at the given _addr_ and _size_.
     PAL_HANDLE
     DkCreatePhysicalMemoryChannel (PAL_NUM * key);
 
-This API creates a physical memory channel for the process to copy virtual memory as copy-on-write. Once a channel is created, any other processes can connect to the physical memory channel by using [[DkStreamOpen|Graphene Host ABI#DkStreamOpen]] with URI as `gipc:<key>`.
+This API creates a physical memory channel for the process to copy virtual memory as copy-on-write. Once a channel is created, any other processes can connect to the physical memory channel by using [[DkStreamOpen|PAL Host ABI#DkStreamOpen]] with URI as `gipc:<key>`.
 
 #### DkPhysicalMemoryCommit
 
