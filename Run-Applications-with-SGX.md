@@ -22,13 +22,13 @@ The result of graphene runs can be found in `lmbench-2.5/results/graphene`. The 
 
     cd LibOS/shim/test/apps/lmbench
     cd lmbench-2.5/bin/linux/
-    ./pal lat_syscall null    # run lat_syscall in Graphene
+    ./pal_loader lat_syscall null    # run lat_syscall in Graphene
 
 To run the tcp and udp latency tests:
 
-     ./pal lat_udp -s &        # starts a server
-     ./pal lat_udp 127.0.0.1   # starts a client
-     ./pal lat_udp -127.0.0.1  # kills the server
+    ./pal_loader lat_udp -s &        # starts a server
+    ./pal_loader lat_udp 127.0.0.1   # starts a client
+    ./pal_loader lat_udp -127.0.0.1  # kills the server
 
 ## Running Python in Graphene
 
