@@ -1,3 +1,13 @@
+We prepared and tested the following applications in Graphene library OS. These applications can be directly build and run from the Graphene library OS source.
+
+* [[LMBench (v2.5) | Run Applications in Graphene#Running LMBench in Graphene]]
+* [[GCC | Run Applications in Graphene#Running GCC in Graphene ]]
+* [[Lighttpd | Run Applications in Graphene#Running Lighttpd in Graphene]]
+* [[Apache | Run Applications in Graphene#Running Apache in Graphene]]
+* [[Busybox | Run Applications in Graphene#Running Busybox in Graphene]]
+* [[Bash | Run Applications in Graphene#Running Bash in Graphene]]
+* [[GNU Make | Run Applications in Graphene#Running GNU Make in Graphene]]
+
 ## Running LMBench in Graphene
 
 The LMBench source and scripts are stored in directory `LibOS/shim/test/apps/lmbench` inside the source tree. Many convenient commands are written in the Makefile inside the directory. The following steps will compile and run LMBench in native environment and Graphene Library OS.
