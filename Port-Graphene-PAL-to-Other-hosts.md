@@ -4,7 +4,7 @@ Graphene Library OS has adapted the design of PAL (Platform Adaption Layer) from
 
 ## How to port Graphene library OS
 
-As a result of platform compatibility, to port Graphene library OS to a new host platform, the only effort required will be reimplementing the PAL on the desired host platform. Most of the implementation should be just as simple as translating PAL API into the native system interface of the host. The implemented PAL must support [[Graphene Host ABI]].
+As a result of platform compatibility, to port Graphene library OS to a new host platform, the only effort required will be reimplementing the PAL on the desired host platform. Most of the implementation should be just as simple as translating PAL API into the native system interface of the host. The implemented PAL must support [[PAL Host ABI]].
 
 In fact, even in the PAL source code, we expect part of the code to be host-generic. To make porting Graphene easier, we deliberately separate the source code of PAL into three parts:
 
@@ -34,13 +34,17 @@ PAL needs to run on the target host like a regular executable. To run Graphene L
 
 The entry function in `db_main.c` must eventually call the generic entry point `pal_main`. The definition of `pal_main` is:
 
-    void pal_main (PAL_NUM pal_token,           /* a token to identify processes in the same sandbox */
-                   void * pal_addr,             /* base address of PAL */
-                   const char * pal_name,       /* name of PAL loader */
-                   PAL_HANDLE parent_handle,    /* handle for parent process, NULL if it's the first process */
-                   PAL_HANDLE thread_handle,    /* handle for the first thread in the process */
-                   PAL_HANDLE exec_handle,      /* handle for executable to run */
-                   PAL_HANDLE manifest_handle); /* handle for manifest file */
+    /* Main initialization function */
+    void pal_main (
+        PAL_NUM    instance_id,      /* current instance id */
+        PAL_HANDLE manifest_handle,  /* manifest handle if opened */
+        PAL_HANDLE exec_handle,      /* executable handle if opened */
+        PAL_PTR    exec_loaded_addr, /* executable addr if loaded */
+        PAL_HANDLE parent_process,   /* parent process if it's a child */
+        PAL_HANDLE first_thread,     /* first thread handle */
+        PAL_STR *  arguments,        /* application arguments */
+        PAL_STR *  environments      /* environment variables */
+    );
 
 2. `pal_host.h`: this file needs to define the member of `PAL_HANDLE` for handles of files, devices, pipes, sockets, threads, processes, etc.
 
