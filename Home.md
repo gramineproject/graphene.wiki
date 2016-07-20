@@ -2,6 +2,8 @@
 
 **Graphene library OS** is a project to provide lightweight guest OSes with support for Linux multi-process applications. Comparable to virtual machines, Graphene runs applications in an isolated environment, with virtualization benefits such as guest customization, platform independence and migration. The work is published in the proceeding of [Eurosys 2014](http://www.oscar.cs.stonybrook.edu/papers/files/tsai14graphene.pdf).
 
+Graphene Library OS can support running Linux applications with the latest Intel SGX (Software Guard Extension) technologies. With Intel SGX, applications are secured in hardware-encrypted memory regions (so called **enclaves**), and no malicious software stack or hardware attack such as cold-boot attack can retrieve the application secret. Graphene Library OS can support native application to run in enclaves, without the porting efforts that developers usually have to pay. More information can be found in [[Introduction to Intel SGX Support]].
+
 ### What is the prerequisite of running my applications in Graphene?
 
 Graphene is developed on top of 64-bit Linux, to run 64-bit Linux applications. We've tested it on 64-bit Ubuntu Linux up to 15.04 (both Server and Desktop versions). Other distributions of 64-bit Linux can potentially work, but the result is not guaranteed. If you have any problem building or running Graphene on top of other Linux hosts, please contact us. 
