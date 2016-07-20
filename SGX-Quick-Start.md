@@ -4,7 +4,7 @@ If you simply want to build and run Graphene on the same host, try the following
 
 *Make sure the Intel SGX Linux SDK and driver are installed!*
 
-*If not, check these two repositories: <https://github.com/01org/linux-sgx> and <https://github.com/01org/linux-sgx-driver>*
+*If not, download and install from these two repositories: <https://github.com/01org/linux-sgx> and <https://github.com/01org/linux-sgx-driver>*
 
 ### 1. prepare a signing key
 
