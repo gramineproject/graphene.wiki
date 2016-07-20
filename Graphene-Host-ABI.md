@@ -62,20 +62,39 @@ The control block in Graphene is a structure that provides static information of
 The members of Graphene control block are defined as follows:
 
     typedef struct {
-        PAL_HANDLE manifest_handle;    /* program manifest */
-        PAL_STR executable;            /* string for executable name */
+        /* An identifier of current picoprocess */
+        PAL_NUM process_id;
+        PAL_NUM host_id;
+
+        /***** Handles and executables *****/
+        /* program manifest */
+        PAL_HANDLE manifest_handle;
+        /* executable name */
+        PAL_STR executable;
+        /* handle of parent process */
+        PAL_HANDLE parent_process;
+        /* handle of first thread */
+        PAL_HANDLE first_thread;
+        /* debug stream */
+        PAL_HANDLE debug_stream;
+        /* broadcast RPC stream */
+        PAL_HANDLE broadcast_stream;
+
+        /***** Memory layout ******/
+        /* The range of user address */
+        PAL_PTR_RANGE user_address;
         /* address where executable is loaded */
-        PAL_BUF executable_begin;
-        PAL_BUF executable_end;
-        /* address where PAL is loaded */
-        PAL_BUF library_begin;
-        PAL_BUF library_end;
-        PAL_NUM pagesize;/* host page size */
-        PAL_NUM alloc_align;           /* host allocation alignment */
-        PAL_HANDLE parent_process;     /* handle of parent process */
-        PAL_HANDLE first_thread;       /* handle of first thread */
-        PAL_HANDLE debug_stream;       /* debug stream */
-        PAL_HANDLE broadcast_stream;   /* broadcast RPC stream */
+        PAL_PTR_RANGE executable_range;
+        /* manifest preloaded here */
+        PAL_PTR_RANGE manifest_preload;
+
+        /***** Host information *****/
+        /* host page size / allocation alignment */
+        PAL_NUM pagesize, alloc_align;
+        /* CPU information */
+        PAL_CPU_INFO cpu_info;
+        /* Memory information */
+        PAL_MEM_INFO mem_info;
     } PAL_CONTROL;
 
 ## PAL APIs
@@ -86,8 +105,8 @@ The PAL APIs contain _44_ functions that can be called from the library OSes.
 
 #### DkVirtualMemoryAlloc
 
-    PAL_BUF
-    DkVirtualMemoryAlloc (PAL_BUF addr, PAL_NUM size, PAL_FLG alloc_type,
+    PAL_PTR
+    DkVirtualMemoryAlloc (PAL_PTR addr, PAL_NUM size, PAL_FLG alloc_type,
                           PAL_FLG prot);
 
 This API allocates virtual memory for the library OSes. _addr_ can be either _NULL_ or any valid addresses that are aligned by the allocation alignment. When _addr_ is non-NULL, the API will try to allocate the memory at the given address, potentially rewrite any memory previously allocated at the same address. Overwriting any part of PAL and host kernel is forbidden. _size_ must be a positive number, aligned by the allocation alignment. 
@@ -110,14 +129,14 @@ _prot_ can be a combination of the following flags:
 #### DkVirtualMemoryFree
 
     void
-    DkVirtualMemoryFree (PAL_BUF addr, PAL_NUM size);
+    DkVirtualMemoryFree (PAL_PTR addr, PAL_NUM size);
 
 This API deallocates a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment.
 
 #### DkVirtualMemoryProtect
 
     PAL_BOL
-    DkVirtualMemoryProtect (PAL_BUF addr, PAL_NUM size, PAL_FLG prot);
+    DkVirtualMemoryProtect (PAL_PTR addr, PAL_NUM size, PAL_FLG prot);
 
 This API modified the hardware protection of a previously allocated memory mapping. Both _addr_ and _size_ must be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc|Graphene Host ABI#DkVirtualMemoryAlloc]].
 
@@ -205,7 +224,7 @@ This API is only available for handles that are opened with `pipe.srv:...`, `tcp
 
     PAL_NUM
     DkStreamRead (PAL_HANDLE handle, PAL_NUM offset, PAL_NUM count,
-                  PAL_BUF buffer, PAL_BUF source, PAL_NUM size);
+                  PAL_PTR buffer, PAL_PTR source, PAL_NUM size);
 
 This API receives or reads data from an opened stream. If the handles are files, _offset_ must be specified at each call of DkStreamRead. _source_ and _size_ can be used to return the remote socket addresses if the handles are UDP sockets.  
 
@@ -230,8 +249,8 @@ This API deletes files or directories on the host, or shut down connection of TC
 
 #### DkStreamMap
 
-    PAL_BUF
-    DkStreamMap (PAL_HANDLE handle, PAL_BUF address, PAL_FLG prot,
+    PAL_PTR
+    DkStreamMap (PAL_HANDLE handle, PAL_PTR address, PAL_FLG prot,
                  PAL_NUM offset, PAL_NUM size);
 
 This API maps files to virtual memory of the current process. _address_ can be NULL or a valid address that are aligned by the allocation alignment. _offset_ and _size_ have to be non-zero and aligned by the allocation alignment. _prot_ is defined as [[DkVirtualMemoryAlloc|Graphene Host ABI#DkVirtualMemoryAlloc]].
@@ -239,7 +258,7 @@ This API maps files to virtual memory of the current process. _address_ can be N
 #### DkStreamUnmap
 
     void
-    DkStreamUnmap (PAL_BUF addr, PAL_NUM size);
+    DkStreamUnmap (PAL_PTR addr, PAL_NUM size);
 
 This API unmaps virtual memory that are backed with file streams. _addr_ and _size_ must be aligned by the allocation alignment.
 
@@ -323,7 +342,7 @@ This API sets the attributes of an opened stream.
 #### DkStreamGetName
 
     PAL_NUM
-    DkStreamGetName (PAL_HANDLE handle, PAL_BUF buffer, PAL_NUM size);
+    DkStreamGetName (PAL_HANDLE handle, PAL_PTR buffer, PAL_NUM size);
 
 This API queries the name of an opened stream.
 
@@ -345,8 +364,8 @@ This API creates a thread in the current process. _addr_ will be the address whe
 
 #### DkThreadPrivate
 
-    PAL_BUF
-    DkThreadPrivate (PAL_BUF addr);
+    PAL_PTR
+    DkThreadPrivate (PAL_PTR addr);
 
 This API retrieves or sets the thread-local storage address of the current thread.
 
@@ -486,7 +505,7 @@ This API returns the timestamp of current time (in microseconds).
 #### DkRandomBitsRead
 
     PAL_NUM
-    DkRandomBitsRead (PAL_BUF buffer, PAL_NUM size);
+    DkRandomBitsRead (PAL_PTR buffer, PAL_NUM size);
 
 This API fills the buffer with cryptographically random values.
 
@@ -509,7 +528,7 @@ This API creates a physical memory channel for the process to copy virtual memor
 #### DkPhysicalMemoryCommit
 
     PAL_NUM
-    DkPhysicalMemoryCommit (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
+    DkPhysicalMemoryCommit (PAL_HANDLE channel, PAL_NUM entries, PAL_PTR * addrs,
                             PAL_NUM * sizes, PAL_FLG flags);
 
 This API commits (sends) an array of virtual memory area to the physical memory channel.
@@ -517,7 +536,7 @@ This API commits (sends) an array of virtual memory area to the physical memory 
 #### DkPhysicalMemoryMap
 
     PAL_NUM
-    DkPhysicalMemoryMap (PAL_HANDLE channel, PAL_NUM entries, PAL_BUF * addrs,
+    DkPhysicalMemoryMap (PAL_HANDLE channel, PAL_NUM entries, PAL_PTR * addrs,
                          PAL_NUM * sizes, PAL_FLG * prots);
 
 This API maps an array of virtual memory area from the physical memory channel.
