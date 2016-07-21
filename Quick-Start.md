@@ -28,7 +28,7 @@ If you simply want to run Graphene without rebuilding the host kernel, try the f
 
     cd LibOS/shim/test/apps/lmbench
     make
-    cd lmbemch-2.5/bin/linux
+    cd lmbench-2.5/bin/linux
     ./pal_loader lat_syscall null
     ./pal_loader lat_syscall open
     ./pal_loader lat_syscall read
