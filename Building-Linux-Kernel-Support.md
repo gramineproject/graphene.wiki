@@ -4,8 +4,8 @@ Graphene requires modifications to the Linux kernel for faster memory copy acros
 
 To build a Graphene kernel, simply use the following commands under the Graphene source tree:
     cd PAL
-    make  (This step will download and patch Linux 3.14 kernel source, and fail when no .config file provided)
-    cd linux-3.14
+    make  (This step will download and patch Linux 3.19 kernel source, and fail when no .config file provided)
+    cd linux-3.19
     make menuconfig
     make
     make headers_install
