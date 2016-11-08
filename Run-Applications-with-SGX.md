@@ -149,4 +149,4 @@ The building will take several minutes and require network connection to downloa
 
     ./run-java -cp classes HelloWorld
 
-In `run-jave` we specify the OpenJDK options to limit the resource used by the OpenJDK VM. We do not suggest running OpenJDK without these options, because the assumptions made by OpenJDK may cause Graphene library OS to crash.
+In `run-java` we specify the OpenJDK options to limit the resource used by the OpenJDK VM. We do not suggest running OpenJDK without these options, because the assumptions made by OpenJDK may cause Graphene library OS to crash.
