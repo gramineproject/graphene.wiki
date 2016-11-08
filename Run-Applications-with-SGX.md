@@ -1,13 +1,13 @@
 We prepared and tested the following applications in Graphene library OS. These applications can be directly built and run from the Graphene library OS source.
 
-* [[LMBench (v2.5) | Run Applications in Graphene#running lmbench in graphene]]
-* [[Python | Run Applications in Graphene#running python in graphene]]
-* [[R | Run Applications in Graphene#running r in graphene]]
-* [[Lighttpd | Run Applications in Graphene#running lighttpd in graphene]]
-* [[Apache | Run Applications in Graphene#running apache in graphene]]
-* [[Busybox | Run Applications in Graphene#running busybox in graphene]]
-* [[Bash | Run Applications in Graphene#running bash in graphene]]
-* [[OpenJDK 1.7 | Run Applications in Graphene#running openjdk in graphene]]
+* [[LMBench (v2.5) | Run Applications with SGX#running lmbench in graphene]]
+* [[Python | Run Applications with SGX#running python in graphene]]
+* [[R | Run Applications with SGX#running r in graphene]]
+* [[Lighttpd | Run Applications with SGX#running lighttpd in graphene]]
+* [[Apache | Run Applications with SGX#running apache in graphene]]
+* [[Busybox | Run Applications with SGX#running busybox in graphene]]
+* [[Bash | Run Applications with SGX#running bash in graphene]]
+* [[OpenJDK 1.7 | Run Applications with SGX#running openjdk in graphene]]
 
 ## Running LMBench in Graphene
 
@@ -94,7 +94,7 @@ Apache is a commercial-class web server that can be used to test tcp latency and
     make SGX=1
     make SGX_RUN=1
 
-The building command will not only compile the source code, but build up manifests for Graphene, config file for Apache, and test html files (as described in the [[lighttpd section|Run applications in Graphene#Running Lighttpd in Graphene]]).
+The building command will not only compile the source code, but build up manifests for Graphene, config file for Apache, and test html files (as described in the [[lighttpd section|Run Applications with SGX#Running Lighttpd in Graphene]]).
 
 The server could be started manually by using the following commands:
 
