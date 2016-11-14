@@ -12,6 +12,8 @@ To compile Graphene library OS, the following packages are required:
 * build-essential
 * autoconf
 * gawk
+* python-protobuf (for SGX signing tool)
+* python-crypto (for SGX signing tool)
 
 Graphene has implemented about one third of Linux system calls, to support native, unmodified Linux applications. Before running any application, you must confirm if every system call required by the application executables and libraries is supported, or at least not affecting the functionality of the application if the system call is returned with error code **ENOSYS**. Here is a list of all [[Implemented System Calls]].
 
