@@ -207,6 +207,14 @@ In the case that you want to test a locally built GNU Make than the native GNU M
 
 We have tested OpenJDK 1.6 and 1.7 in Graphene library OS. Newer versions of OpenJDK can potentially work, but there is no guarantee. 
 
+Make sure you install the build dependencies for OpenJDK first.  On Ubuntu 14.04:
+
+    sudo apt-get build-dep openjdk-6-jdk
+
+On Ubuntu 16.04: 
+
+    sudo apt-get build-dep openjdk-9-jdk
+
 To build OpenJDK 1.7 and generate the manifest, run the following commands:
 
     cd LibOS/shim/test/apps/openjdk
