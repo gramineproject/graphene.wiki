@@ -207,7 +207,7 @@ In the case that you want to test a locally built GNU Make than the native GNU M
 
 We have tested OpenJDK 1.6 and 1.7 in Graphene library OS. Newer versions of OpenJDK can potentially work, but there is no guarantee. To build OpenJDK 1.7 and generated the manifest, run the following commands:
 
-    cd Lib/shim/test/apps/openjdk
+    cd LibOS/shim/test/apps/openjdk
     make
 
 The building will take several minutes and require network connection to download packages. After building OpenJDK, use the following script to run a Java program:
