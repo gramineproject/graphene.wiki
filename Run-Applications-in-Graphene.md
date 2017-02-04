@@ -209,7 +209,7 @@ We have tested OpenJDK 1.6 and 1.7 in Graphene library OS. Newer versions of Ope
 
 Make sure you install the build dependencies for OpenJDK first.  On Ubuntu 14.04:
 
-    sudo apt-get build-dep openjdk-6-jdk
+    sudo apt-get build-dep openjdk-7-jre
 
 On Ubuntu 16.04: 
 
