@@ -32,7 +32,7 @@ If you simply want to build and run Graphene on the same host, try the following
     cd LibOS/shim/test/native
     make SGX=1
     make SGX_RUN=1
-    ./pal helloworld
+    ./pal_loader SGX helloworld    or    SGX=1 ./pal_loader helloworld
 
 ### 6. Run LMBench
 
@@ -40,7 +40,7 @@ If you simply want to build and run Graphene on the same host, try the following
     make SGX=1
     make SGX_RUN=1
     cd lmbench-2.5/bin/linux
-    ./pal_loader lat_syscall null
-    ./pal_loader lat_syscall open
-    ./pal_loader lat_syscall read
-    ./pal_loader lat_proc fork
+    ./pal_loader SGX lat_syscall null    or   SGX=1 ./pal_loader lat_syscall null
+    ./pal_loader SGX lat_syscall open    or   SGX=1 ./pal_loader lat_syscall open
+    ./pal_loader SGX lat_syscall read    or   SGX=1 ./pal_loader lat_syscall read
+    ./pal_loader SGX lat_proc fork       or   SGX=1 ./pal_loader lat_proc fork
