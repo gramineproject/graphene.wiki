@@ -45,7 +45,6 @@ Please note that Graphene requires building a customized Linux kernel on the hos
 To build the system, simply run the following commands in the root of thesource tree:
 
     make
-    make install
     (Add Graphene kernel as a boot option by commands like "update-grub")
     (reboot and choose the Graphene kernel)
 
@@ -66,11 +65,11 @@ To build Graphene library OS with debug symbol, run "`make DEBUG=1`" instead of 
 Graphene library OS uses PAL as a loader to bootstrap an application in the library OS. To start Graphene, PAL will have to be run as an executable, with the name of the program, and a "manifest file" given from the command line. Graphene provides three options for specifying the programs and manifest files:
 
     option 1: (automatic manifest)
-    [PATH_TO_PAL]/pal [PROGRAM] [ARGUMENTS]...
+    [PATH_TO_Runtime]/pal_loader [PROGRAM] [ARGUMENTS]...
     (Manifest file: "[PROGRAM].manifest" or "manifest")
 
     option 2: (given manifest)
-    [PATH_TO_PAL]/pal [MANIFEST] [ARGUMENTS]...
+    [PATH_TO_Runtime]/pal_loader [MANIFEST] [ARGUMENTS]...
 
     option 3: (manifest as a script)
     [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
@@ -84,14 +83,14 @@ reference monitor loader (pal_sec). Graphene provides three options for
 specifying the programs and manifest files to the loader:
 
     option 4: (automatic manifest - with reference monitor)
-    [PATH_TO_PAL]/pal_sec [PROGRAM] [ARGUMENTS]...
+    SEC=1 [PATH_TO_Runtime]/pal_loader [PROGRAM] [ARGUMENTS]...
     (Manifest file: "[PROGRAM].manifest" or "manifest")
 
     option 5: (given manifest - with reference monitor)
-    [PATH_TO_PAL]/pal_sec [MANIFEST] [ARGUMENTS]...
+    SEC=1 [PATH_TO_Runtime]/pal_laoder [MANIFEST] [ARGUMENTS]...
 
     option 6: (manifest as a script - with reference monitor)
-    [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
+    SEC=1 [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
     (Manifest must have "#![PATH_TO_PAL]/pal_sec" as the first line)
 
 Although manifest files are optional for Graphene, running an application usually requires some minimal configuration in its manifest file. A sensible manifest file will include paths to the library OS and GNU library C, environment variables such as `LD_LIBRARY_PATH`, file systems to be mounted, and isolation rules to be enforced in the reference monitor.
