@@ -219,8 +219,16 @@ To build OpenJDK 1.7 and generate the manifest, run the following commands:
     cd LibOS/shim/test/apps/openjdk
     make
 
+For SGX support, do this:
+
+    make SGX=1; make SGX_RUN=1
+
 The building will take several minutes and require network connection to download packages. After building OpenJDK, use the following script to run a Java program:
 
-    ./run-java -cp classes HelloWorld
+    <path to pal> java.manifest -cp classes HelloWorld
 
-In `run-jave` we specify the OpenJDK options to limit the resource used by the OpenJDK VM. We do not suggest running OpenJDK without these options, because the assumptions made by OpenJDK may cause Graphene library OS to crash.
+For SGX, use the java.manifest.sgx instead of java.manifest.
+
+We can only confirm that openjdk works on 14.04.
+
+In `run-compact-java` we specify the OpenJDK options to limit the resource used by the OpenJDK VM. We do not suggest running OpenJDK without these options, because the assumptions made by OpenJDK may cause Graphene library OS to crash.
