@@ -42,7 +42,7 @@ Graphene Library OS is consist of five parts:
 
 Please note that Graphene requires building a customized Linux kernel on the host, apart from the library OS itself. It may require some basic knowledge and experience of building and installing Linux kernels.
 
-To build the system, simply run the following commands in the root of thesource tree:
+To build the system, simply run the following commands in the root of the source tree:
 
     make
     (Add Graphene kernel as a boot option by commands like "update-grub")
