@@ -44,6 +44,8 @@ Please note that Graphene requires building a customized Linux kernel on the hos
 
 To build the system, simply run the following commands in the root of the source tree:
 
+__** Note: Please use GCC version 4 or 5 **__
+
     git submodule update --init
     make
 
@@ -58,7 +60,7 @@ To build Graphene library OS with debug symbol, run "`make DEBUG=1`" instead of 
 
 __** Note: this step is optional. **__
 
-__** Note: for building with Intel SGX support, skip this step. **
+__** Note: for building with Intel SGX support, skip this step. **__
 
 __** Disclaimer: this feature is experimental and may contain bugs. Please do no use in production system before further assessment.__
 
