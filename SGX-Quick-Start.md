@@ -4,7 +4,9 @@ If you simply want to build and run Graphene on the same host, try the following
 
 __** Note: Please use GCC version 4 or 5 **__
 
-__ ** Please make sure the Intel SGX Linux SDK and driver are installed! If not, download and install from these two repositories: <https://github.com/01org/linux-sgx> and <https://github.com/01org/linux-sgx-driver> __
+__ ** Please make sure the Intel SGX Linux SDK and driver are installed. **__
+
+If not, download and install from these two repositories: <https://github.com/01org/linux-sgx> and <https://github.com/01org/linux-sgx-driver>
 
 __** Note: Please use Intel SGX Linux SDK and driver version 1.9 or lower. **__
 
