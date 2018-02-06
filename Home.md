@@ -53,9 +53,16 @@ Each part of Graphene can be built separately in the subdirectories.
 
 To build Graphene library OS with debug symbol, run "`make DEBUG=1`" instead of "`make`". For more information about debugging Graphene library OS, please read this page: [[How to debug Graphene|Debugging Graphene]]
 
-To enable sandboxing, a customized Linux kernel is needed. Note that
-this feature is optional and completely unnecessary for running on SGX.
-To build the Graphene Linux kernel, do the following steps:
+
+#### Building with Kernel-Level Sandboxing (Optional)
+
+__** Note: this step is optional. **__
+
+__** Note: for building with Intel SGX support, skip this step. **
+
+__** Disclaimer: this feature is experimental and may contain bugs. Please do no use in production system before further assessment.__
+
+To enable sandboxing, a customized Linux kernel is needed. Note that this feature is optional and completely unnecessary for running on SGX. To build the Graphene Linux kernel, do the following steps:
 
     cd Pal/linux-3.19
     make menuconfig
@@ -64,9 +71,7 @@ To build the Graphene Linux kernel, do the following steps:
     (Add Graphene kernel as a boot option by commands like "update-grub")
     (reboot and choose the Graphene kernel)
 
-Please note that the building process may pause before building the Linux
-kernel, because it requires you to provide a sensible configuration file
-(.config). The Graphene kernel requires the following options to be enabled
+Please note that the building process may pause before building the Linux kernel, because it requires you to provide a sensible configuration file (.config). The Graphene kernel requires the following options to be enabled
 in the configuration:
 
   - CONFIG_GRAPHENE=y
