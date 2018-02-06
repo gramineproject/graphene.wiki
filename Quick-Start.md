@@ -2,6 +2,8 @@
 
 If you simply want to run Graphene without rebuilding the host kernel, try the following steps:
 
+__** Note: Please use GCC version 4 or 5 **__
+
 ### 1. build PAL
 
     cd Pal/src
