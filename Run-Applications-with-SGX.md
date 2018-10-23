@@ -113,7 +113,7 @@ To test Apache server with _ApacheBench_, first we need to start to Apache serve
 
 Busybox is a standalone shell including general-purpose system utilities. Running Busybox is a lot easier than running real shells such as Bash, because: first, Busybox can use _vfork_ instead of _fork_ to create new processes. second, Busybox can call itself as any of the utilities it includes, no need for calling some other binaries. The scripts and source code for Busybox is store in `LibOS/shim/apps/busybox`. To build the source code with proper manifest, simple run the following commands:
 
-    cd Shim/shim/test/apps/busybox
+    cd LibOS/shim/test/apps/busybox
     make SGX=1
     make SGX_RUN=1
 
@@ -129,7 +129,7 @@ or
 
 Bash is the most commonly used shell utilities in Linux. Bash can be run as a interactive standalone shell, or execute scripts or binaries immediately. Besides a few built-in commands, Bash mostly relies on other standalone utilities to execute commands given in the shell, such as `ls`, `cat` or `grep`. Therefore, supporting Bash will require supporting all the utility programs that can be potentially used. The scripts and source code for Bash is store in `LibOS/shim/apps/bash`. To build the source code with proper manifest, simple run the following commands:
 
-    cd Shim/shim/test/apps/bash
+    cd LibOS/shim/test/apps/bash
     make SGX=1
     make SGX_RUN=1
 
