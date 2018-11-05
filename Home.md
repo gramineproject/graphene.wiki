@@ -139,10 +139,6 @@ Some documentations that might be helpful:
 
 ## How to contact the maintainers?
 
-For any questions or bug reports, please contact us:
-
-* _Chia-Che Tsai_ <chitsai@cs.stonybrook.edu>
-* _Donald Porter_ <porter@cs.stonybrook.edu>
-
+For any questions or bug reports, please send an email to support@graphene-project.io
 or post an issue on our github repository: https://github.com/oscarlab/graphene/issues
 
