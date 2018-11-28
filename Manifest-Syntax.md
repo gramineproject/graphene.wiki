@@ -12,7 +12,7 @@ Comments can be inlined in a manifest, by preceding them with a _sharp sign (#)_
     loader.exec=[URI]
 This syntax specifies the executable to be loaded into the library OS. The executable must be an ELF-format binary, with a defined entry point to start its execution.
 
-### Preloaded libraries (REQUIRED)
+### Preloaded libraries
     loader.preload=[URI][,URI]...
 This syntax specifies the libraries to be preloaded before loading the executable. The URI of the libraries will be separated by _commas(,)_. The libraries must be ELF-format binaries, and may or may not have a defined entry point. If the libraries have their entry points, the entry points will be executed before jumping to the entry point of the executable, in the order as they are listed.  
 
