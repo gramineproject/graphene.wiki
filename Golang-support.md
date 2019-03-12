@@ -10,7 +10,7 @@ The target user is normal go developer.
 * binary patch: working on local PoC
 * nested signal and sigaltstack: discussion on-going. https://github.com/oscarlab/graphene/issues/348 https://github.com/oscarlab/graphene/pull/347
 
-# Challenges with golang binary and solutions.
+# Challenges with golang binary
 There are several challenges with go binary.
 ## no libc and static link
 golang doesn't use libc. But it has its own runtime library. glibc modification doesn't help.
