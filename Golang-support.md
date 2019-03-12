@@ -6,7 +6,9 @@ Here golang binary means gc toolchain. Not gccgo, not go-llvm nor other implemen
 The target user is normal go developer.
 
 # Summary
-TBD
+* trap-and-emulate: locally working. hopefully PR can be sent soon.
+* binary patch: working on local PoC
+* nested signal and sigaltstack: discussion on-going. https://github.com/oscarlab/graphene/issues/348 https://github.com/oscarlab/graphene/pull/347
 
 # Challenges with golang binary and solutions.
 There are several challenges with go binary.
