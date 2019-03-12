@@ -7,7 +7,7 @@ The target user is normal go developer.
 
 # Summary
 * trap-and-emulate: locally working. hopefully PR can be sent soon.
-* binary patch: working on local PoC
+* binary patch: just started
 * nested signal and sigaltstack: discussion on-going. https://github.com/oscarlab/graphene/issues/348 https://github.com/oscarlab/graphene/pull/347
 
 # Challenges with golang binary
@@ -48,6 +48,7 @@ It is observed that functions in golang runtime for system call are leaf functio
 ## signal and sigaltstack
 * https://github.com/oscarlab/graphene/issues/348
 * https://github.com/oscarlab/graphene/pull/347
+
 Now discussion is on-going.
 Right now host signal handling of Pal/Linux-SGX seems broken. a lot of clean ups are necessary before actual sigaltstack support.
 
