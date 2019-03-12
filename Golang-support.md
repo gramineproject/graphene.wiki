@@ -44,10 +44,10 @@ It is observed that functions in golang runtime for system call are leaf functio
 * find syscall by SIGILL on runtime. This requires synchronization to stop all the thread, modify the text area, icache flush and resume threads. This is complex. So for now this is out of choice.
 
 ## signal and sigaltstack
-https://github.com/oscarlab/graphene/issues/348
-https://github.com/oscarlab/graphene/pull/347
+* https://github.com/oscarlab/graphene/issues/348
+* https://github.com/oscarlab/graphene/pull/347
 Now discussion is on-going.
-Right now host signal handling of Pal/Linux-SGX seems broken. a lot of clean ups are necessary.
+Right now host signal handling of Pal/Linux-SGX seems broken. a lot of clean ups are necessary before actual sigaltstack support.
 
 ## huge heap size
 As essential solution, EDMM of SGX2 support is needed. With SGX1, golang gc toolchain is modified to limit heap size as short term work around.
@@ -55,3 +55,4 @@ EDMM support: https://github.com/oscarlab/graphene/pull/234
  
 
 # related PR's and issues
+TBD
