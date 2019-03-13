@@ -19,4 +19,3 @@
 * [[Port Graphene PAL to Other Hosts]]
 * [[Signal Handling in Graphene]]
 * [[Fork Implementation in Graphene-SGX]]
-* [[Golang support]]
