@@ -18,7 +18,7 @@ __** Note: Please use GCC version 4 or 5 **__
 ### 3. build the library OS
 
     cd LibOS
-    make
+    make SGX=1
 
 ### 4. Run a helloworld program
 
