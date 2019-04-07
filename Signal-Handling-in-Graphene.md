@@ -510,7 +510,7 @@ On the example of `suspend_upcall()`. Assumes `tcb.context.preempt = 1` (in a si
 (Notation: <Linux signal> -> PAL signal -> LibOS signal handler (purpose))
 
 Sync signals:
-* SIGFPE  -> PAL_EVENT_DIVZERO  -> divzero_upcall  (if not internal fault, handle pending non-blocked SIGFPEs and then this SIGFPE)
+* SIGFPE  -> PAL_EVENT_ARITHMETIC_ERROR  -> arithmetic_error_upcall (if not internal fault, handle pending non-blocked SIGFPEs and then this SIGFPE)
 * SIGSEGV -> PAL_EVENT_MEMFAULT -> memfault_upcall (if not internal fault, handle pending non-blocked SIGSEGVs and then this SIGSEGV)
 * SIGBUS  -> PAL_EVENT_MEMFAULT -> memfault_upcall (if not internal fault, handle pending non-blocked SIGBUSs and then this SIGBUS)
 * SIGILL  -> PAL_EVENT_ILLEGAL  -> illegal_upcall  (handle pending non-blocked SIGILLs and then this SIGILL)
