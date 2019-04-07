@@ -550,7 +550,7 @@ resume_upcall(event, context) | handles all pending signals |
 + DkExceptionReturn(event)
 
 
-divzero_upcall(event, context)
+arithmetic_error_upcall(event, context)
 +
 | if internal Graphene thread or exception during LibOS/PAL:
 |    print panic message
