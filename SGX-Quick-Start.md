@@ -10,37 +10,44 @@ If not, download and install from these two repositories: <https://github.com/01
 
 __** Note: Please use Intel SGX Linux SDK and driver version 1.9 or lower. **__
 
-### 1. prepare a signing key
+### 1. Clone the repository and set the home directory of Graphene
 
-    cd Pal/src/host/Linux-SGX/signer
+    git clone https://github.com/oscarlab/graphene.git
+    export GRAPHENE_DIR=$PWD/graphene
+
+### 2. prepare a signing key
+
+    cd $GAPHENE_DIR/Pal/src/host/Linux-SGX/signer
     openssl genrsa -3 -out enclave-key.pem 3072
 
-### 2. build PAL
+### 3. build PAL
 
-    cd Pal/src
+    cd $GAPHENE_DIR/Pal/src
+    git submodule update --init -- $GAPHENE_DIR/Pal/src/host/Linux-SGX/sgx-driver/
     make SGX=1
 
-### 3. build and install Graphene SGX driver
+### 4. build and install Graphene SGX driver
 
-    cd Pal/src/host/Linux-SGX/sgx-driver
+    cd $GRAPHENE_DIR/Pal/src/host/Linux-SGX/sgx-driver
     make
     sudo ./load.sh
 
-### 4. build the library OS
+### 5. build the library OS
 
-    cd LibOS
-    make
+    cd $GRAPHENE_DIR/LibOS
+    make SGX=1
 
-### 5. Run a helloworld program
+### 6. Run a helloworld program
 
-    cd LibOS/shim/test/native
+    cd $GRAPHENE_DIR/LibOS/shim/test/native
     make SGX=1
     make SGX_RUN=1
     ./pal_loader SGX helloworld    or    SGX=1 ./pal_loader helloworld
 
-### 6. Run LMBench
+### 7. Run LMBench
 
-    cd LibOS/shim/test/apps/lmbench
+    git submodule update --init -- $GRAPHENE_DIR/LibOS/shim/test/apps
+    cd $GRAPHENE_DIR/LibOS/shim/test/apps/lmbench
     make SGX=1
     make SGX_RUN=1
     cd lmbench-2.5/bin/linux
