@@ -67,10 +67,12 @@ It is observed that functions in golang runtime for system call are leaf functio
 Now discussion is on-going.
 Right now host signal handling of Pal/Linux-SGX seems broken. a lot of clean ups are necessary before actual sigaltstack support.
 
-## host signal handling
+## host signal handling and PAL ABI
 The stack can be very small. So the dedicated stack for signal handling is needed.
 Pal/Linux uses sigaltstack. Pal/Linux-SGX has to implement something similar itself because sigaltstack isn't usable.
-
+PAL ABI related to host signal needs to be clarified.
+* stack: the current stack is used or the dedicated stack is used (sigaltstack). For stability, the dedicated stack is preferable
+* FP registers: The currently only regular register is defined in PAL_CONTEXT. FP registers needs to be included and its format should be defined. We can adapt Linux format. Other platform PAL can emulate it.
 
 ## memory size and SGX2
 golang gc runtime requires much memory. SGX2 is desired for good performance. 
