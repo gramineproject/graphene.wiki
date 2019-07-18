@@ -1,42 +1,42 @@
 # Golang support
 
-This page is intended to track efforts for golang support
+This page is intended to track efforts for golang support.
+If you're looking for how to use it, please refer to TBD.
 
 # Goal
 Support golang binary without modification with graphene(-SGX).
 Here golang binary means one created by gc toolchain. Not gccgo, not go-llvm nor other implementations.
-The target user is normal go developer.
+The target user is normal go developer who has already binary. We'd like tell them, bring your binary as is.
 
 # Summary
 | categoary | item | status | PRs/Issues |
 |-----------|------|--------|------------|
-|Static binary |trap-and-emulate| merged |  | |
-|              | %gs for PAL/LibOS tls | | |  https://github.com/oscarlab/graphene/pull/555 https://github.com/oscarlab/graphene/pull/556 https://github.com/oscarlab/graphene/pull/601 |
-|              |binary patch    | |  | |
-|              |dedicated stack for LibOS | | | |
-| signal emulation | nested signal| discussion on-going |https://github.com/oscarlab/graphene/issues/348 https://github.com/oscarlab/graphene/pull/347 |
-|                  | sigaltstack | | | |
+|Static binary |trap-and-emulate syscall instruction | merged |  |
+|              | %gs for PAL/LibOS tls | | https://github.com/oscarlab/graphene/pull/555 https://github.com/oscarlab/graphene/pull/556 https://github.com/oscarlab/graphene/pull/601 |
+|              |binary patch    | |  |
+|              |dedicated stack for LibOS | | |
+| signal emulation | nested signal| discussion on-going. respin PR |https://github.com/oscarlab/graphene/issues/348 https://github.com/oscarlab/graphene/pull/347 |
+|                  | sigaltstack | | |
 | host signal handling | fp registers to PAL_CONTEXT | | https://github.com/oscarlab/graphene/pull/397 |
-|                      | PAL/Linux-SGX dedicated stack for host signal | RFC:code needs to be improved| | https://github.com/oscarlab/graphene/pull/632 |
-|                      | multiple signal(PAL, LibOS) | | | |
-|                      | Pal/Linux-SGX ocall and signal | | | |
-| syscall/instruction emulation | rdtsc | |||https://github.com/oscarlab/graphene/pull/424 |
-| test | regression test for golang | | | |
-|      | regression test for static binary | | | | |
-| misc | vDSO | | | https://github.com/oscarlab/graphene/pull/318 https://github.com/oscarlab/graphene/pull/319 |
-|      | stack protector     | |   
+|                      | PAL/Linux-SGX dedicated stack for host signal | RFC:code needs to be improved| https://github.com/oscarlab/graphene/pull/632 |
+|                      | multiple signal(PAL, LibOS) | | |
+|                      | Pal/Linux-SGX ocall and signal | | |
+| syscall/instruction emulation | rdtsc |  |https://github.com/oscarlab/graphene/pull/424 |
+|                               | probably more to come | | |
+| test | regression test for golang | | |
+|      | regression test for static binary | | | |
+| misc | vDSO | | https://github.com/oscarlab/graphene/pull/318 https://github.com/oscarlab/graphene/pull/319 |
+|      | stack protector     | |  https://github.com/oscarlab/graphene/pull/774 | 
 
 # Challenges with golang binary
 There are several challenges with go binary.
 ## no libc and static link
-golang doesn't use libc. But it has its own runtime library. glibc modification doesn't help.
-golang prefers static link and go runtime is always statically linked. (recent go support dynamic link to use shared library. However go runtime is always statically linked) So the trick to replace shared library isn't usable.
+golang doesn't use libc. But it has its own runtime library written in go(self hosting). glibc modification doesn't help.
+golang prefers static link and go runtime is always statically linked. (recent go support dynamic link to use shared library. CGO. However go runtime is always statically linked) So the trick to replace shared library isn't usable.
 Current graphene uses modified shared glibc to hook system call instruction for function call.
 ## goroutine with small stack size and signal stack
 small memory(e.g. 2KB) is assigned to goroutine on start and stack size is increased on demand.
 sigaltstack is used due to small stack size and for stability. Currently sigaltstack isn't supported. It would be an issue for graphene to directly invoking user signal handler within LibOS. It may cause SEGV due to stack overflow.
-## huge heap size
-On x86-64, 512GB heap size is reserved for heap. With SGX1, the enclave must be backed with RAM. 
 
 # Issues and proposed solutions
 
@@ -60,14 +60,19 @@ It is observed that functions in golang runtime for system call are leaf functio
 
 * find syscall by SIGILL on runtime. This requires synchronization to stop all the thread, modify the text area, icache flush and resume threads. This is too complex. So for now this is out of choice.
 
-## signal and sigaltstack
+## emulation of signal and sigaltstack
 * https://github.com/oscarlab/graphene/issues/348
 * https://github.com/oscarlab/graphene/pull/347
 
 Now discussion is on-going.
 Right now host signal handling of Pal/Linux-SGX seems broken. a lot of clean ups are necessary before actual sigaltstack support.
 
-## huge heap size
+## host signal handling
+The stack can be very small. So the dedicated stack for signal handling is needed.
+Pal/Linux uses sigaltstack. Pal/Linux-SGX has to implement something similar itself because sigaltstack isn't usable.
+
+
+## memory size and SGX2
 As essential solution, EDMM of SGX2 support is needed. With SGX1, golang gc toolchain is modified to limit heap size as short term work around.
 EDMM support: https://github.com/oscarlab/graphene/pull/234
  
