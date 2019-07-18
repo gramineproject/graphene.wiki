@@ -73,9 +73,7 @@ Pal/Linux uses sigaltstack. Pal/Linux-SGX has to implement something similar its
 
 
 ## memory size and SGX2
-As essential solution, EDMM of SGX2 support is needed. With SGX1, golang gc toolchain is modified to limit heap size as short term work around.
-EDMM support: https://github.com/oscarlab/graphene/pull/234
- 
+golang gc runtime requires much memory. SGX2 is desired for good performance. 
 
 # related PR's and issues
 TBD
