@@ -74,6 +74,16 @@ PAL ABI related to host signal needs to be clarified.
 * stack: the current stack is used or the dedicated stack is used (sigaltstack). For stability, the dedicated stack is preferable
 * FP registers: The currently only regular register is defined in PAL_CONTEXT. FP registers needs to be included and its format should be defined. We can adapt Linux format. Other platform PAL can emulate it.
 
+## host signal handling and host job control
+The question is, do we want to support host job control? to what extent?
+
+Use case.
+* C-c to kill.(SIGINT)
+* C-z to suspend process and fg/bg command in shell(SIGTSTP, SIGCONT)
+* C-\ coredump. SIGQUIT
+* daemon scripts or systemd: to run/manage daemon process.(SIGTERM/SIGQUIT/SIGTSTP/SIGCONT/SIGHUP)
+* SIGTTIN, SIGTTOU, SIGHUP
+
 ## memory size and SGX2
 golang gc runtime requires much memory. SGX2 is desired for good performance. 
 
