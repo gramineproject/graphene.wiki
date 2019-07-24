@@ -87,8 +87,8 @@ Use case.
 Feedback:
 * introduce option in manifest which signal to pass through application.
 * C-c is quite convenient.
-* what signal systemd uses? Needs to be researched.
-* Check actual user wants to do.
+* what signal systemd uses? SIGTERM, SIGKILL, SIGHUP, SIGQUIT, SIGABRT. refer to https://www.freedesktop.org/software/systemd/man/systemd.kill.html and https://www.freedesktop.org/software/systemd/man/systemd.service.html  Interesting part is systemd also looks at exit code to determine if it should restart the daemon.
+* Check actual user wants to do
 
 
 ## memory size and SGX2
