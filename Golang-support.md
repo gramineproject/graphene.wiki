@@ -82,6 +82,7 @@ Use case.
 * C-z to suspend process and fg/bg command in shell(SIGTSTP, SIGCONT)
 * C-\ coredump. SIGQUIT
 * daemon scripts or systemd: to run/manage daemon process.(SIGTERM/SIGQUIT/SIGTSTP/SIGCONT/SIGHUP)
+* kubernetes also uses signal to kill pods. https://jbodah.github.io/blog/2017/05/23/learning-about-kubernetes-and-unix-signals/
 * SIGTTIN, SIGTTOU, SIGHUP
 
 Feedback:
