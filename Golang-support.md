@@ -84,6 +84,13 @@ Use case.
 * daemon scripts or systemd: to run/manage daemon process.(SIGTERM/SIGQUIT/SIGTSTP/SIGCONT/SIGHUP)
 * SIGTTIN, SIGTTOU, SIGHUP
 
+Feedback:
+* introduce option in manifest which signal to pass through application.
+* C-c is quite convenient.
+* what signal systemd uses? Needs to be researched.
+* Check actual user wants to do.
+
+
 ## memory size and SGX2
 golang gc runtime requires much memory. SGX2 is desired for good performance. 
 
