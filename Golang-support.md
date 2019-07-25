@@ -89,8 +89,7 @@ Feedback:
 * introduce option in manifest which signal to pass through application.
 * C-c is quite convenient.
 * what signal systemd uses? SIGTERM, SIGKILL, SIGHUP, SIGQUIT, SIGABRT. refer to https://www.freedesktop.org/software/systemd/man/systemd.kill.html and https://www.freedesktop.org/software/systemd/man/systemd.service.html  Interesting part is systemd also looks at exit code to determine if it should restart the daemon.
-* Check actual user wants to do
-
+* Check actual user wants to do: kubernetes/docker support is critical. So it is must-have to fill this gap.
 
 ## memory size and SGX2
 golang gc runtime requires much memory. SGX2 is desired for good performance. 
