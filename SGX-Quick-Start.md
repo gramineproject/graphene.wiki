@@ -17,7 +17,7 @@ __** Note: Please use Intel SGX Linux SDK and driver version 1.9 or lower. **__
 
 ### 2. prepare a signing key
 
-    cd $GAPHENE_DIR/Pal/src/host/Linux-SGX/signer
+    cd $GRAPHENE_DIR/Pal/src/host/Linux-SGX/signer
     openssl genrsa -3 -out enclave-key.pem 3072
 
 ### 3. build PAL
