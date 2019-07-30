@@ -23,7 +23,7 @@ __** Note: Please use Intel SGX Linux SDK and driver version 1.9 or lower. **__
 ### 3. build PAL
 
     cd $GRAPHENE_DIR/Pal/src
-    git submodule update --init -- $GAPHENE_DIR/Pal/src/host/Linux-SGX/sgx-driver/
+    git submodule update --init -- $GRAPHENE_DIR/Pal/src/host/Linux-SGX/sgx-driver/
     make SGX=1
 
 ### 4. build and install Graphene SGX driver
