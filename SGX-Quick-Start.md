@@ -22,7 +22,7 @@ __** Note: Please use Intel SGX Linux SDK and driver version 1.9 or lower. **__
 
 ### 3. build PAL
 
-    cd $GAPHENE_DIR/Pal/src
+    cd $GRAPHENE_DIR/Pal/src
     git submodule update --init -- $GAPHENE_DIR/Pal/src/host/Linux-SGX/sgx-driver/
     make SGX=1
 
