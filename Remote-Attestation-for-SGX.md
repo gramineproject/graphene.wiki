@@ -1,6 +1,6 @@
-## What's Remote Attestation?
+## What's Remote Attestation for?
 
-## Remote Attestation for Graphene-SGX
+## Graphene Remote Attestation Infrastructure
 
 ## Register for the Intel Attestation Service
 ### Step 1: Visit the Intel SGX API Portal
