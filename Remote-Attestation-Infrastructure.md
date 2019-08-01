@@ -1,0 +1,9 @@
+
+## Register for the Intel Attestation Service
+### Step 1: Visit the Intel SGX API Portal
+Click the "subscribe" button either under "Unlinkable Quotes" or "Linkable Quotes".
+![image1](https://user-images.githubusercontent.com/339249/62289388-3440e000-b424-11e9-93ee-bc5df508ecf7.png)
+
+### Step 2: Obtain the SPID and subscription key
+Click the "show" button next to the Primary key.
+![image2](https://user-images.githubusercontent.com/339249/62289625-d19c1400-b424-11e9-92a1-4494efef4c2a.png)
