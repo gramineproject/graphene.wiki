@@ -1,7 +1,10 @@
+## What's Remote Attestation?
+
+## Remote Attestation for the Graphene SGX Port
 
 ## Register for the Intel Attestation Service
 ### Step 1: Visit the Intel SGX API Portal
-Click the "Subscribe" button either under "Unlinkable Quotes" or "Linkable Quotes".
+Click the "Subscribe" button either under "Unlinkable Quotes" or "Linkable Quotes" (Require sign-in).
 ![image1](https://user-images.githubusercontent.com/339249/62289388-3440e000-b424-11e9-93ee-bc5df508ecf7.png)
 
 ### Step 2: Obtain the SPID and subscription key
