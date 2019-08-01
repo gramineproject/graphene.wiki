@@ -2,6 +2,8 @@
 
 ## Graphene Remote Attestation Infrastructure
 
+![Simple RA](https://user-images.githubusercontent.com/339249/62333287-78fe6280-b488-11e9-8996-5bab4c7a890e.png)
+
 ## Register for the Intel Attestation Service
 ### Step 1: Visit the Intel SGX API Portal
 Click the "Subscribe" button either under "Unlinkable Quotes" or "Linkable Quotes" (Require sign-in).
