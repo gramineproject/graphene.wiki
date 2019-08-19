@@ -12,7 +12,6 @@
 * [[Run Applications with SGX ]]
 * [[Manifest Syntax | SGX Manifest Syntax]]
 * [[Remote Attestation | Remote Attestation for SGX]]
-* [[Debugging SGX Support]]
 
 ## Developer's Guide
 * [[Debugging Graphene]]
