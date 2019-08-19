@@ -8,8 +8,6 @@ We prepared and tested the following applications in Graphene library OS. These 
 * [[Apache | Run Applications in Graphene#running apache in graphene]]
 * [[Busybox | Run Applications in Graphene#running busybox in graphene]]
 * [[Bash | Run Applications in Graphene#running bash in graphene]]
-* [[GNU Make | Run Applications in Graphene#running gnu make in graphene]]
-* [[OpenJDK 1.7 | Run Applications in Graphene#running openjdk in graphene]]
 
 ## Running LMBench in Graphene
 
@@ -179,56 +177,3 @@ In the case that you want to test a locally built Bash than the native Bash in t
 
     make bash-local
     make
-
-## Running GNU Make in Graphene
-
-GNU Make is the most commonly used building tool in Linux. GNU Make is one of the most hard-to-implement applications in Graphene because it requires full multi-processing support, Bash support and other potentially used utility programs. The scripts and source code for GNU Make is store in `LibOS/shim/apps/make`. To build the source code with proper manifest, simple run the following commands:
-
-    cd Shim/shim/test/apps/make
-    make
-
-Currently we can only support GNU Make with very specific Makefile scripts, and not able to support other building tools such as _libtool_, _autoconf_ and _automake_. We have prepared some Makefile scripts that are proven working in Graphene:
-
-* `helloworld`: a Makefile script that only compile one source file `helloworld.c`
-* `Graphene LibOS`: eating our own dog food. Compile Graphene Library OS with Graphene Library OS.
-* `bzip2` and `oggenc` 
-
-To test one of those Makefile script in Graphene, run the following commands:
-
-    make clean -C graphene
-    ./make.manifest -C graphene NPROC=<num of processes>
-
-In the case that you want to test a locally built GNU Make than the native GNU Make in the system, run the following command and replace the manifests:
-
-    make make-local
-    make
-
-## Running OpenJDK in Graphene
-
-We have tested OpenJDK 1.6 and 1.7 in Graphene library OS. Newer versions of OpenJDK can potentially work, but there is no guarantee. 
-
-Make sure you install the build dependencies for OpenJDK first.  Sadly, openjdk itself seems like a prerequisite to build openjdk.
-
-On Ubuntu 14.04:
-
-    sudo apt-get build-dep openjdk-7
-    sudo apt-get install openjdk-7-jdk
-
-To build OpenJDK 1.7 and generate the manifest, run the following commands:
-
-    cd LibOS/shim/test/apps/openjdk
-    make
-
-For SGX support, do this:
-
-    make SGX=1; make SGX_RUN=1
-
-The building will take several minutes and require network connection to download packages. After building OpenJDK, use the following script to run a Java program:
-
-    <path to pal> java.manifest -cp classes HelloWorld
-
-For SGX, use the java.manifest.sgx instead of java.manifest.
-
-We can only confirm that openjdk works on 14.04.
-
-In `run-compact-java` we specify the OpenJDK options to limit the resource used by the OpenJDK VM. We do not suggest running OpenJDK without these options, because the assumptions made by OpenJDK may cause Graphene library OS to crash.
