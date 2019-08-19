@@ -4,7 +4,7 @@
 * [[Run Applications in Graphene]]
 * [[Manifest Syntax]]
 * [[Implemented System Calls]]
-* [[Building Linux Kernel Support]]
+
 
 ## Intel SGX Support
 * [[Introduction to Intel SGX Support]]
