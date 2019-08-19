@@ -6,20 +6,19 @@ Graphene Library OS can support running Linux applications with the latest **Int
 
 ## What is the prerequisite of running my applications in Graphene?
 
-Graphene is developed on top of 64-bit Linux, to run 64-bit Linux applications. We've tested it on 64-bit Ubuntu Linux up to 15.04 (both Server and Desktop versions). Other distributions of 64-bit Linux can potentially work, but the result is not guaranteed. If you have any problem building or running Graphene on top of other Linux hosts, please contact us. 
+Graphene Library OS currently only works on x86_64 architecture. Graphene Library OS is tested to be compiling and running on Ubuntu 14.04/16.04 (both server and desktop version), along with Linux kernel 3.5/3.14/4.4. We recommend to build and install Graphene with the same host platform. Other distributions of 64-bit Linux can potentially, but the result is not guaranteed. If you find Graphene not working on other distributions, please contact us with a detailed bug report.
 
-To compile Graphene library OS, the following packages are required:
-* build-essential
-* autoconf
-* gawk
-* python-protobuf (for SGX signing tool)
-* python-crypto (for SGX signing tool)
+To install the prerequisites of Graphene on Ubuntu, run the following command:
 
-Graphene has implemented about one third of Linux system calls, to support native, unmodified Linux applications. Before running any application, you must confirm if every system call required by the application executables and libraries is supported, or at least not affecting the functionality of the application if the system call is returned with error code **ENOSYS**. Here is a list of all [[Implemented System Calls]].
+    sudo apt-get install -y build-essential autoconf gawk bison
 
-### What are the other hosts that Graphene can run on top of?
+For building Graphene for SGX, run the following command in addition:
 
-Graphene Library OS can run Linux applications on top of any hosts that Graphene Library OS has been ported to. Porting Graphene Library OS to a new host requires implementing the [[PAL Host ABI]] using the host ABI. Currently we have ported Graphene Library OS to **64-bit FreeBSD** and **64-bit Linux with Intel SGX**. More supported hosts are expected in the future. 
+    sudo apt-get install -y python-protobuf
+
+To run unit tests locally, you also need the python3-pytest package:
+
+    sudo apt-get install -y python3-pytest
 
 ## How to build and run Graphene library OS?
 
@@ -33,52 +32,26 @@ Graphene can be obtained on _github_. Use the following command to check out the
 
 ### Building Graphene
 
-Graphene Library OS is consist of five parts:
-* Instrumented GNU Library C
-* LibOS (a shared library named `libsysdb.so`)
-* PAL, a.k.a Platform Adaption Layer (a shared library named `libpal.so`)
-* Reference monitor (a shared library named `libpal_sec.so`)
-* Minor kernel customization and kernel modules
-
-Please note that Graphene requires building a customized Linux kernel on the host, apart from the library OS itself. It may require some basic knowledge and experience of building and installing Linux kernels.
-
 To build the system, simply run the following commands in the root of the source tree:
 
-__** Note: Please use GCC version 4 or 5 **__
-
-    git submodule update --init
+    git submodule update --init -- Pal/src/host/Linux-SGX/sgx-driver/
     make
-
-For more detail please read this page: [[How to build Graphene Kernel|Building Linux Kernel Support]].
 
 Each part of Graphene can be built separately in the subdirectories.
 
-To build Graphene library OS with debug symbol, run "`make DEBUG=1`" instead of "`make`". For more information about debugging Graphene library OS, please read this page: [[How to debug Graphene|Debugging Graphene]]
+To build Graphene library OS with debug symbols, run ``make DEBUG=1`` instead of ``make``. You may have to run ``make clean`` first if you have previously compiled the source code. To specify custom mirrors for downloading the GLIBC source, use ``GLIBC_MIRRORS=...`` when running ``make``.
+
+To build with ``-Werror``, run ``make WERROR=1``.
 
 
-#### Building with Kernel-Level Sandboxing (Optional)
+Currently, Graphene has implemented close to [[half of the Linux system calls|Implemented System Calls]]. Before running any application, you must confirm if every system call required by the application executables and libraries is supported, or at least does not affect the functionality of the application if the system call is returned with error code **ENOSYS**.
 
-__** Note: this step is optional. **__
+### What are the other hosts that Graphene can run on top of?
 
-__** Note: for building with Intel SGX support, skip this step. **__
+Graphene Library OS can run Linux applications on top of any hosts that Graphene Library OS has been ported to. Porting Graphene Library OS to a new host requires implementing the [[PAL Host ABI]] using the host ABI. Currently, we have ported Graphene Library OS to **64-bit FreeBSD** and **64-bit Linux with Intel SGX**. More supported hosts are expected in the future. 
 
-__** Disclaimer: this feature is experimental and may contain bugs. Please do no use in production system before further assessment.__
 
-To enable sandboxing, a customized Linux kernel is needed. Note that this feature is optional and completely unnecessary for running on SGX. To build the Graphene Linux kernel, do the following steps:
 
-    cd Pal/linux-3.19
-    make menuconfig
-    make
-    make install
-    (Add Graphene kernel as a boot option by commands like "update-grub")
-    (reboot and choose the Graphene kernel)
-
-Please note that the building process may pause before building the Linux kernel, because it requires you to provide a sensible configuration file (.config). The Graphene kernel requires the following options to be enabled
-in the configuration:
-
-  - CONFIG_GRAPHENE=y
-  - CONFIG_GRAPHENE_BULK_IPC=y
-  - CONFIG_GRAPHENE_ISOLATE=y
 
 ### Run an application in the Graphene Library OS
 
@@ -94,24 +67,6 @@ Graphene library OS uses PAL as a loader to bootstrap an application in the libr
     option 3: (manifest as a script)
     [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
     (Manifest must have "#![PATH_TO_PAL]/libpal.so" as the first line)
-
-Using "pal" as loader to start Graphene will not attach the applications
-to the Graphene reference monitor. The applications will have better
-performance, but no strong security isolation. To attach the applications to
-the Graphene reference monitor, Graphene must be started with the PAL
-reference monitor loader (pal_sec). Graphene provides three options for
-specifying the programs and manifest files to the loader:
-
-    option 4: (automatic manifest - with reference monitor)
-    SEC=1 [PATH_TO_Runtime]/pal_loader [PROGRAM] [ARGUMENTS]...
-    (Manifest file: "[PROGRAM].manifest" or "manifest")
-
-    option 5: (given manifest - with reference monitor)
-    SEC=1 [PATH_TO_Runtime]/pal_laoder [MANIFEST] [ARGUMENTS]...
-
-    option 6: (manifest as a script - with reference monitor)
-    SEC=1 [PATH_TO_MANIFEST]/[MANIFEST] [ARGUMENTS]...
-    (Manifest must have "#![PATH_TO_PAL]/pal_sec" as the first line)
 
 Although manifest files are optional for Graphene, running an application usually requires some minimal configuration in its manifest file. A sensible manifest file will include paths to the library OS and GNU library C, environment variables such as `LD_LIBRARY_PATH`, file systems to be mounted, and isolation rules to be enforced in the reference monitor.
 
@@ -132,7 +87,7 @@ More details of running tested/benchmarked applications in Graphene, please see 
 
 ## How do I contribute to the project? 
 
-Some documentations that might be helpful:
+Some documentation that might be helpful:
 
 * [[PAL Host ABI]]
 * [[Port Graphene PAL to Other hosts]]
