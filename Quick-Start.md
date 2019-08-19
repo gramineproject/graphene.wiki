@@ -2,14 +2,12 @@
 
 If you simply want to run Graphene without rebuilding the host kernel, try the following steps:
 
-__** Note: Please use GCC version 4 or 5 **__
-
 ### 1. build PAL
 
     cd Pal/src
     make
 
-### 2. build and install Bulk Copy kernel module
+### 2. build and install Bulk Copy kernel module (This is an optional step and no longer provide much optimization.)
 
     cd Pal/ipc/linux
     make
