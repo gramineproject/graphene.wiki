@@ -98,7 +98,7 @@ To start the server in multi-threaded environment, run the following commands:
 
 To actually test, you should use _ApacheBench_. _ApacheBench(ab)_ is an HTTP client which can sit/run from any machine. When we benchmark lighttpd on Graphene, provided web server on Graphene is visible outside the host, one must be able to use ab from any of the lab machines. ab provides multiple options like the number of HTTP requests, number of concurrent requests, silent mode, the time delay between requests. The Ubuntu/Debian package is `apache2-utils`.
 
-To test Lighttpd server with _ApacheBench_, first, we need to start to Lighttpd server as above. There is a script run-apachebench.sh that takes two arguments: the IP and port. It runs 10,000 requests (-n 10000) with 1, 2, 3, 4, and 5 maximum outstanding requests (-n 1...5). The results are saved into the same directory, and all previous output files are overwritten.
+To test Lighttpd server with _ApacheBench_, first, we need to start to Lighttpd server as above. There is a script run-apachebench.sh that takes two arguments: the IP and port. It runs 100,000 requests (-n 100000) with 25 to 200 maximum outstanding requests (-n 25 to 200). The results are saved into the same directory, and all previous output files are overwritten.
 
     make start-graphene-server
     ./run-apachebench.sh <ip> <port>
