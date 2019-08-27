@@ -1,32 +1,25 @@
-## Quick Start without Reference Monitor
+The following quick start instruction does not include the step of running Graphene with sandboxing (EXPERIMENTAL).
 
-If you simply want to run Graphene without rebuilding the host kernel, try the following steps:
+### 1. Clone the Graphene repository
 
-### 1. build PAL
+    git clone https://github.com/oscarlab/graphene.git
 
-    cd Pal/src
+### 2. build Graphene
+
+    cd graphene
     make
 
-### 2. build and install Bulk Copy kernel module (This is an optional step and no longer provide much optimization.)
-
-    cd Pal/ipc/linux
-    make
-    sudo ./load.sh
-
-### 3. build the library OS
-
-    cd LibOS
-    make SGX=1
-
-### 4. Run a helloworld program
+### 4. Run the Hellow World program
 
     cd LibOS/shim/test/native
     make
     ./pal_loader helloworld
 
-### 5. Run LMBench
+### 5. Test with an application (example: LMBench)
 
-    cd LibOS/shim/test/apps/lmbench
+    cd ..
+    git submodule update --init apps
+    cd apps/lmbench
     make
     cd lmbench-2.5/bin/linux
     ./pal_loader lat_syscall null
