@@ -11,7 +11,6 @@
 * [[Graphene-SGX Quick Start]]
 * [[Run Applications in Graphene-SGX ]]
 * [[Graphene-SGX Manifest Syntax]]
-* [[Process Creation in Graphene-SGX]]
 * [[Remote Attestation for Graphene-SGX]]
 
 ## Developer's Guide
@@ -19,3 +18,4 @@
 * [[PAL Host ABI]]
 * [[Port Graphene PAL to Other Hosts]]
 * [[Signal Handling in Graphene]]
+* [[Process Creation in Graphene-SGX]]
