@@ -4,6 +4,10 @@ If Intel SGX Linux SDK and Linux driver are not installed, please from the READM
 
 ### 1. Ensure Intel SGX is enabled on your platform
 
+    lsmod | grep isgx
+    ps ax | grep [a]esm_service 
+
+The first command should list `isgx` and the second command should list the process status of `aesm_service`.
 
 ### 2. Clone the repository and set the home directory of Graphene
 
