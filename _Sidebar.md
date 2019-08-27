@@ -2,7 +2,7 @@
 * [[Introduction to Graphene | Home]]
 * [[Graphene Quick Start]]
 * [[Run Applications in Graphene]]
-* [[Manifest Syntax]]
+* [[Graphene Manifest Syntax]]
 * [[Implemented System Calls]]
 
 
