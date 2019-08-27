@@ -11,12 +11,11 @@
 * [[Graphene-SGX Quick Start]]
 * [[Run Applications in Graphene-SGX ]]
 * [[Graphene-SGX Manifest Syntax]]
-* [[Remote Attestation | Remote Attestation for SGX]]
+* [[Process Creation in Graphene-SGX]]
+* [[Remote Attestation for Graphene-SGX]]
 
 ## Developer's Guide
 * [[Debugging Graphene]]
 * [[PAL Host ABI]]
 * [[Port Graphene PAL to Other Hosts]]
 * [[Signal Handling in Graphene]]
-* [[Fork Implementation in Graphene-SGX]]
-* [[Golang support]]
