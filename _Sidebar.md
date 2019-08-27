@@ -1,6 +1,6 @@
 ## Basics
 * [[Introduction to Graphene | Home]]
-* [[Quick Start]]
+* [[Graphene Quick Start]]
 * [[Run Applications in Graphene]]
 * [[Manifest Syntax]]
 * [[Implemented System Calls]]
