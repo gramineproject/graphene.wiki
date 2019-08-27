@@ -16,6 +16,7 @@
 ## Developer's Guide
 * [[Debugging Graphene]]
 * [[PAL Host ABI]]
+* [[Implementing New System Calls in Graphene]]
 * [[Port Graphene PAL to Other Hosts]]
 * [[Signal Handling in Graphene]]
 * [[Process Creation in Graphene-SGX]]
