@@ -9,7 +9,7 @@
 ## Intel SGX Support
 * [[Introduction to Graphene-SGX]]
 * [[Graphene-SGX Quick Start]]
-* [[Run Applications with SGX ]]
+* [[Run Applications in Graphene-SGX ]]
 * [[Manifest Syntax | SGX Manifest Syntax]]
 * [[Remote Attestation | Remote Attestation for SGX]]
 
