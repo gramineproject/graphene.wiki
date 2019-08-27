@@ -9,13 +9,13 @@ The following quick start instruction does not include the step of running Graph
     cd graphene
     make
 
-### 4. Run the Hellow World program
+### 3. Run the Hellow World program
 
     cd LibOS/shim/test/native
     make
     ./pal_loader helloworld
 
-### 5. Test with an application (example: LMBench)
+### 4. Test with an application (example: LMBench)
 
     cd ..
     git submodule update --init apps
