@@ -10,7 +10,7 @@
 * [[Introduction to Graphene-SGX]]
 * [[Graphene-SGX Quick Start]]
 * [[Run Applications in Graphene-SGX ]]
-* [[Manifest Syntax | SGX Manifest Syntax]]
+* [[Graphene-SGX Manifest Syntax]]
 * [[Remote Attestation | Remote Attestation for SGX]]
 
 ## Developer's Guide
