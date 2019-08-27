@@ -26,7 +26,7 @@ To run unit tests locally, you also need the python3-pytest package:
 
 ## How to build and run Graphene library OS?
 
-Here is a [[Quick Start]] instruction for how to build and run Graphene with minimal commands.
+Here is a [[Graphene Quick Start]] instruction for how to build and run Graphene with minimal commands.
 
 ### Obtaining source code
 
@@ -48,7 +48,7 @@ To build Graphene library OS with debug symbols, run ``make DEBUG=1`` instead of
 To build with ``-Werror``, run ``make WERROR=1``.
 
 
-Currently, Graphene has implemented close to [[half of the Linux system calls|Implemented System Calls]]. Before running any application, you must confirm if every system call required by the application executables and libraries is supported, or at least does not affect the functionality of the application if the system call is returned with error code **ENOSYS**.
+Currently, Graphene has implemented [[these Linux system calls|Supported System Calls in Graphene]]. Before running any application, you must confirm if every system call required by the application executables and libraries is supported, or at least does not affect the functionality of the application if the system call is returned with error code **ENOSYS**.
 
 
 
@@ -73,7 +73,7 @@ You could either put the generated enclave key to the default path,
 variable 'SGX_SIGNER_KEY' when building Graphene with SGX support.
 
 After signing the enclaves, users may ship the application files with the
-built Graphene Library OS, along with a SGX-specific manifest (.manifest.sgx
+built Graphene Library OS, along with an SGX-specific manifest (.manifest.sgx
 files) and the signatures, to the SGX-enabled hosts.
 
 (2) Installing Intel SGX SDK and driver
@@ -184,5 +184,5 @@ Some documentation that might be helpful:
 ## How to contact the maintainers?
 
 For any questions or bug reports, please send an email to support@graphene-project.io
-or post an issue on our github repository: https://github.com/oscarlab/graphene/issues
+or post an issue on our GitHub repository: https://github.com/oscarlab/graphene/issues
 
