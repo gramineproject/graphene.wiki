@@ -1,4 +1,4 @@
-The following quick start instruction does not include the step of running Graphene with sandboxing (EXPERIMENTAL).
+The following quick start instruction does not include the steps for running Graphene with sandboxing (EXPERIMENTAL).
 
 ### 1. Clone the Graphene repository
 
