@@ -26,7 +26,7 @@ To run unit tests locally, you also need the python3-pytest package:
 
 ## How to build and run Graphene library OS?
 
-Here is a [[Graphene Quick Start]] instruction for how to build and run Graphene with minimal commands.
+Here is a [[Graphene Quick Start]] instruction for how to quickly build and run Graphene.
 
 ### Obtaining source code
 
@@ -59,6 +59,9 @@ This feature is marked as EXPERIMENTAL and no longer exists in the mainstream co
 
 
 ### 2.2 Build with Intel SGX Support
+
+Here is a [[Graphene-SGX Quick Start]] instruction for how to quickly build and run Graphene with the Intel SGX support.
+
 
 #### 2.1.1 Prerequisites
 
@@ -170,7 +173,7 @@ Here is an example of manifest files:
 
 More examples can be found in the test directories (`LibOS/shim/test`). We have also tested several commercial applications such as GCC, Bash and Apache, and the manifest files that bootstrap them in Graphene are provided in the individual directories.
 
-For the full documentation of the Graphene manifest syntax, please see this page: [[Manifest Syntax]].
+For the full documentation of the Graphene manifest syntax, please see this page: [[Graphene Manifest Syntax]] and [[Graphene-SGX Manifest Syntax]].
 
 More details of running tested/benchmarked applications in Graphene, please see this page: [[Run Applications in Graphene]].
 
