@@ -3,7 +3,7 @@
 * [[Graphene Quick Start]]
 * [[Run Applications in Graphene]]
 * [[Graphene Manifest Syntax]]
-* [[Implemented System Calls]]
+* [[Supported System Calls in Graphene]]
 
 
 ## Intel SGX Support
