@@ -1,3 +1,5 @@
+**Disclaimer:** We are in a process of migrating from GitHub Wiki to readthedocs.io. For now, please take a look at Documentation/oldwiki directory for more up-to-date documentation.
+
 ## What is Graphene library OS?
 
 **Graphene library OS** is a project to provide lightweight guest OSes with support for Linux multi-process applications. Comparable to virtual machines, Graphene runs applications in an isolated environment, with virtualization benefits such as guest customization, platform independence and migration. The work is published in the proceeding of [Eurosys 2014](https://oscarlab.github.io/papers/tsai14graphene.pdf).
