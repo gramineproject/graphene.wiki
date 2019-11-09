@@ -8,6 +8,10 @@ At LibOS level, new fs/eventfd added, to support fs calls on eventfd.
 At PAL level, added db_eventfd.c, to route eventfd calls to host kernel
 using ocalls. Polling on group of eventfds, works fine.
 
+# TODOs for eventfd:
+1. Support for flag->EFD_SEMAPHORE needs to be tested.
+2. Fork. After a fork, child process not able to use eventfd. Needs investigation.
+
 # Test code for eventfd in graphene:
 Test application->eventfd_test.c under LibOS/shim/test/regression
 The above test code has examples, for simple usages such as IPC using eventfd.
