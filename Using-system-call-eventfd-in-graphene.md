@@ -10,7 +10,7 @@ using ocalls. Polling on group of eventfds, works fine.
 
 # TODOs for eventfd:
 1. Support for flag->EFD_SEMAPHORE needs to be tested.
-2. Fork. After a fork, child process not able to use eventfd. Needs investigation.
+2. Fork. After a fork, child process not able to use eventfd. Under investigation.
 
 # Test code for eventfd in graphene:
 Test application->eventfd_test.c under LibOS/shim/test/regression
