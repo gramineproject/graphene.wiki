@@ -20,7 +20,7 @@ To install the prerequisites of Graphene on Ubuntu, run the following command:
 
 For building Graphene for SGX, run the following command in addition:
 
-    sudo apt-get install -y python-protobuf
+    sudo apt-get install -y python-protobuf protobuf-c-compiler libprotobuf-c-dev
 
 To run unit tests locally, you also need the python3-pytest package:
 
