@@ -4,6 +4,8 @@ A manifest file is an application-specific configuration file that specifies the
 
     [Key][.Key][.Key] = [Value]
 
+Please note that keys _must contain only_ alphanumeric characters and underscores. Characters like hyphens (-) or plus signs (+) are not supported and may result in failures to parse the manifest.
+
 Comments can be inlined in a manifest, by preceding them with a _sharp sign (#)_. Any texts behind a _sharp sign (#)_ will be considered part of a comment and be discarded while loading the manifest file.
 
 ## Loader-related (required by PAL)
