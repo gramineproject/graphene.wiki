@@ -1,5 +1,7 @@
 The basic manifest syntax for Graphene is described in [[Graphene Manifest Syntax]]. If Graphene is NOT running with SGX, the SGX-specific syntax is ignored. All keys in the SGX-specific syntax are optional. If the keys are not specified, Graphene library OS will use the default values.
 
+Please note that keys _must contain only_ alphanumeric characters and underscores. Characters like hyphens (-) or plus signs (+) are not supported and may result in failures to parse the manifest.
+
 ## Basic SGX-specific Syntax
 
 ### Enclave size (OPTIONAL)
